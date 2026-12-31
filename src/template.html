@@ -227,7 +227,8 @@
                 transform: translateY(-50%);
                 pointer-events: none;
                 fill: none;
-                stroke: var(--ct-dark-blue);
+                color: var(--ct-dark-blue);
+                stroke: currentColor;
                 stroke-width: 2;
                 stroke-linecap: round;
             }
@@ -501,6 +502,7 @@
             }
             .dl-all {
                 margin-left: auto;
+                padding: 2px 0; /* at least 24px tall to press */
                 font-size: 14px;
                 text-underline-offset: 3px;
                 white-space: nowrap;
@@ -509,6 +511,15 @@
                 color: var(--muted);
                 text-decoration: none;
                 cursor: default;
+            }
+
+            /* A control that takes focus is scrolled clear of the sticky toolbar,
+   not underneath it (Shift+Tab and the Up arrow scroll the page upwards). */
+            .content button,
+            .content a,
+            .content select {
+                scroll-margin-top: calc(var(--toolbar-h) + 12px);
+                scroll-margin-bottom: 12px;
             }
 
             /* ---------- Icon grid ---------- */
@@ -528,10 +539,11 @@
                 min-width: 0;
                 border-radius: 8px;
                 /* Off-screen icons are skipped until they scroll into view, which keeps
-     filtering 1,200 icons instant. Every cell has the same
-     height (the name always reserves two lines), so the page doesn't jump. */
+     filtering 1,200 icons instant. The name reserves two lines, which is
+     all most names need; a longer one makes its row taller, and the browser
+     remembers the height it measured, so the page doesn't jump. */
                 content-visibility: auto;
-                contain-intrinsic-size: 96px calc(var(--sz) + 78.5px); /* padding + tile + gap + two lines of name */
+                contain-intrinsic-size: auto 96px auto calc(var(--sz) + 78.5px); /* padding + tile + gap + two lines of name */
             }
             .cell .open {
                 display: flex;
@@ -539,6 +551,7 @@
                 align-items: center;
                 gap: 8px;
                 width: 100%;
+                height: 100%; /* fills the cell when a long name makes the row taller */
                 min-width: 0;
                 padding: 12px 6px 10px;
                 background: none;
@@ -646,11 +659,10 @@
                 stroke-linecap: round;
                 stroke-linejoin: round;
             }
+            /* Never cut short: a long name, or a reader's own wider text spacing,
+   wraps onto more lines instead. */
             .nm {
-                display: -webkit-box;
-                -webkit-box-orient: vertical;
-                -webkit-line-clamp: 2;
-                overflow: hidden;
+                display: block;
                 width: 100%;
                 min-height: 2.6em;
                 font-size: 12.5px;
@@ -1113,6 +1125,12 @@
                 }
             }
             @media (forced-colors: active) {
+                /* Icons are drawn in the theme's text colour, not CT Dark Blue,
+       which would vanish on a dark theme. Downloads are unchanged. */
+                svg.i,
+                .searchbox > svg {
+                    color: CanvasText;
+                }
                 .cell.cur {
                     outline: 2px solid Highlight;
                 }
@@ -1805,9 +1823,7 @@
                                 return (
                                     '<div class="cell" data-i="' +
                                     ic.i +
-                                    '"><button type="button" class="open"' +
-                                    (ic.name.length > 20 ? ' title="' + esc(ic.name) + '"' : '') +
-                                    '><span class="tile">' +
+                                    '"><button type="button" class="open"><span class="tile">' +
                                     inline(ic) +
                                     '</span><span class="nm">' +
                                     esc(ic.name) +

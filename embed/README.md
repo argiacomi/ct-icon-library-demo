@@ -155,6 +155,98 @@ disk. From the project folder:
 then open http://localhost:8000/embed/. Opened by double-click instead, it
 shows the cards, which is the fallback working.
 
+## What it needs from Sitecore
+
+Nothing is installed in Sitecore: no module, no rendering, no template change
+and no server code. The script runs in the visitor's browser. It needs two
+things from whoever runs the site.
+
+1. **A home for one JavaScript file, served as JavaScript.** portal.ct.gov
+   sends `X-Content-Type-Options: nosniff`, so a browser refuses a script that
+   arrives with any content type other than JavaScript. The site's own scripts
+   under `/assets/agencyscaffolding/js/` come back as
+   `application/x-javascript`, which works, so beside them is the safe place.
+   If the file goes in the Media Library instead, open its address and check
+   the content type it comes back with before relying on it.
+2. **A way to put one script tag on one page.** A rich text field may strip
+   script tags, so this probably needs an HTML or script field on that page.
+   Put it on the Icon Library page only: on any page it is added to, the
+   script turns the zip links inside `<main>` into a gallery.
+
+The optional JSON files (keywords, the list of files) can be Media Library
+items. The script reads them as JSON whatever content type they are served
+with. They must be on portal.ct.gov, like the zips.
+
+What the script does and does not do, for a security or platform review:
+
+- **Requests.** It fetches the zip files the page links to (or the JSON list
+  and SVG files), all from portal.ct.gov. It makes no request to any other
+  site and loads no other script, font or stylesheet.
+- **Storage.** No cookies. One `localStorage` item,
+  `ct-icon-library.collection.v1`, holds the ids of the icons a visitor has
+  collected. If the browser refuses storage, the collection lasts until the
+  page is closed.
+- **Experience Editor.** The script does not run when the page is open for
+  editing, so the cards stay editable in place. It recognises editing by
+  `sc_mode=edit` in the address, the `on-page-editor` class on `<body>`, or
+  `Sitecore.PageModes.PageEditor`. This was checked with the address only, not
+  in a real Experience Editor. Preview and the published page show the
+  gallery.
+- **Content Security Policy.** The page sends none today. If one is added, it
+  must allow the script's address and let the page fetch from its own site.
+- **Caching.** The site lets browsers keep a zip for 30 minutes, so a returning
+  visitor sees a replaced zip within half an hour.
+- **Language menu.** The site's translator (Google's website translator) does
+  translate the gallery: tested in Spanish on the stand-in page, where names,
+  headings and buttons were translated and everything still worked. Search
+  matches the English names and keywords only, and downloaded files keep their
+  English names.
+- **Removing it.** Delete the script tag. The page is then exactly what it is
+  today.
+
+**A first try on a test site**, in order:
+
+1. Upload `ct-icon-library.js` and open its address in a browser. Check the
+   response's content type is a JavaScript one.
+2. Add the script tag to a copy of the Icon Library page and open the page.
+   The cards should be replaced by the gallery within a second or two.
+3. If the cards stay, open the browser console. The script says why in one
+   line starting `[ct-icon-library]`.
+4. Add `#check` to the address. It should list no files left out.
+5. Open the page in the Experience Editor. The cards should be there to edit.
+6. Choose another language in the site's Language menu.
+
+## Accessibility
+
+The target is WCAG 2.1 level AA, plus the level AA checks added in WCAG 2.2.
+The gallery has been tested against it in Chrome, on the stand-in page in this
+folder. It has not had an audit by a person using a screen reader, and should
+have one before it goes live.
+
+What was tested, and passed:
+
+| Area | What was checked |
+| --- | --- |
+| Automated rules | axe-core 4.10: no violations in the gallery, search results, an empty search, the details panel and the collection |
+| Keyboard | Every control is reached with Tab and worked with Enter or Space. Arrow keys move between icons, `/` goes to search, Esc closes a panel and returns focus to where it was |
+| Focus | Every control shows a focus ring (3 px, 5.2:1 against white). A focused control is never hidden under the toolbar that stays at the top, going forwards or backwards |
+| Names and roles | Read from the browser's accessibility tree: the search field, each icon button ("Crop Icon"), each add button ("Add Crop Icon to collection"), the Collection button with its count and open or closed state, the category list as navigation, each category as a named region with a level 2 heading, and each panel as a named dialog. The drawings are hidden from screen readers, since the name is on the button |
+| Announcements | The number of search results, an icon added or removed, and a copy are announced without moving focus |
+| Zoom | At 200% and 400% (a window 320 px wide) nothing scrolls sideways and the panels fit. Download can be reached in the details panel at 400% |
+| Text spacing | With line, letter and word spacing raised to the WCAG 1.4.12 values, no text is cut off. Icon names wrap onto more lines |
+| Contrast | Text passes axe's check. Icons are 15.9:1 against white, button outlines 5.7:1 |
+| Target size | Every button, link and field is at least 24 by 24 px |
+| Contrast themes | With forced colours on (Windows contrast themes, emulated in Chrome), icons are drawn in the theme's text colour and a collected icon is still marked |
+| Motion | The panel's slide-in is turned off for visitors who ask for reduced motion |
+
+What has not been tested:
+
+- A real screen reader: JAWS, NVDA, VoiceOver or TalkBack.
+- Safari and Firefox. All of the above was in Chrome.
+- A real touch device, and a real Windows contrast theme.
+- The gallery inside the live ct.gov page. It relies on that page for the page
+  title, the language, the `<h1>` and the skip link.
+
 ## Things to know
 
 - **Same site only.** The script must be served from the same site as the zips

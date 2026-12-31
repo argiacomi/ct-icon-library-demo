@@ -139,6 +139,16 @@ function boot() {
         console.warn('[ct-icon-library] The icon gallery was not shown: ' + why, err || '');
     }
 
+    // Sitecore's Experience Editor: leave the cards alone so they can be edited
+    // in place. Preview and the published page get the gallery.
+    var sc = window.Sitecore && window.Sitecore.PageModes;
+    if (
+        /[?&]sc_mode=edit(&|$)/i.test(location.search) ||
+        document.body.classList.contains('on-page-editor') ||
+        (sc && sc.PageEditor)
+    )
+        return leave('the page is open for editing in Sitecore');
+
     if (!SOURCES[kind]) return leave('unknown data-source "' + kind + '"');
     if (kind === 'files' && !bootOption('list'))
         return leave('data-source="files" needs data-list, the address of the list of files');
