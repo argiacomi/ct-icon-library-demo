@@ -276,6 +276,10 @@
 
             /* The collection count lives in the sticky toolbar, so it is on screen
    wherever the person has scrolled to. */
+            .coll-group {
+                flex: none;
+                display: flex;
+            }
             #coll-btn {
                 flex: none;
                 display: inline-flex;
@@ -324,6 +328,32 @@
             #coll-btn.has #coll-count {
                 color: #fff;
                 background: var(--ct-bold-blue);
+            }
+            /* Clear sits on the end of the collection button, so it is next to the
+   count it empties and on screen wherever the person has scrolled to. After a
+   clear the same button offers Undo. */
+            .coll-group.split #coll-btn {
+                border-radius: 6px 0 0 6px;
+            }
+            #coll-quick {
+                position: relative;
+                flex: none;
+                height: 52px;
+                margin-left: -2px;
+                padding: 0 14px;
+                font-size: 14px;
+                font-weight: 500;
+                color: var(--ct-bold-blue);
+                background: #fff;
+                border: 2px solid var(--ct-dark-blue);
+                border-radius: 0 6px 6px 0;
+            }
+            #coll-quick:hover {
+                background: var(--tint);
+            }
+            #coll-btn:focus-visible,
+            #coll-quick:focus-visible {
+                z-index: 1;
             }
             @keyframes bump {
                 40% {
@@ -1262,6 +1292,9 @@
                 #coll-btn .lbl {
                     display: none;
                 }
+                #coll-quick {
+                    padding: 0 9px;
+                }
                 .custom {
                     display: none;
                 }
@@ -1600,6 +1633,7 @@ Digital Training Center
                                 />
                             </svg>
                         </button>
+                        <div class="coll-group" id="coll-group">
                         <button
                             type="button"
                             id="coll-btn"
@@ -1622,6 +1656,14 @@ Digital Training Center
                                 >icons</span
                             >
                         </button>
+                        <button
+                            type="button"
+                            id="coll-quick"
+                            hidden
+                        >
+                            Clear
+                        </button>
+                        </div>
                     </div>
                     <div
                         class="custom"
@@ -3149,6 +3191,17 @@ Connecticut
                     count.textContent = nf.format(n);
                     $('coll-count-words').textContent = n === 1 ? 'icon' : 'icons';
                     $('coll-btn').classList.toggle('has', n > 0);
+                    var quick = $('coll-quick'),
+                        undoable = !n && collUndo && collUndo.length;
+                    quick.hidden = !n && !undoable;
+                    quick.textContent = undoable ? 'Undo' : 'Clear';
+                    quick.setAttribute(
+                        'aria-label',
+                        undoable
+                            ? 'Undo: put back ' + plural(collUndo.length)
+                            : 'Clear collection, ' + plural(n)
+                    );
+                    $('coll-group').classList.toggle('split', !quick.hidden);
                     syncPanelAdd();
                     if (state.view === 'coll') renderColl();
                     if (!opts.fromStore) storeWrite();
@@ -3448,13 +3501,30 @@ Connecticut
                         'Link to this collection copied'
                     );
                 });
-                $('coll-clear').addEventListener('click', function () {
+                function clearColl() {
                     var n = coll.length;
                     collUndo = coll.slice();
                     collMissing = 0;
                     setColl([]);
-                    say('Collection cleared (' + plural(n) + ' removed)');
+                    return 'Collection cleared (' + plural(n) + ' removed)';
+                }
+                function undoClear() {
+                    var list = collUndo || [];
+                    collUndo = null;
+                    setColl(list);
+                    return plural(list.length) + ' put back';
+                }
+                $('coll-clear').addEventListener('click', function () {
+                    say(clearColl());
                     $('coll-undo').focus();
+                });
+                // The same button outside the collection view. It stays put and turns
+                // into Undo, so a slip is one more click to put right.
+                $('coll-quick').addEventListener('click', function () {
+                    var undo = !coll.length,
+                        msg = undo ? undoClear() : clearColl() + '. Undo is available.';
+                    if (state.view === 'coll') say(msg);
+                    else announce(msg);
                 });
                 collPanel.addEventListener('click', function (e) {
                     var row = e.target.closest('li[data-i]'),
@@ -3465,10 +3535,7 @@ Connecticut
                         resetStyle();
                         $('coll-h').focus();
                     } else if (e.target.id === 'coll-undo') {
-                        list = collUndo || [];
-                        collUndo = null;
-                        setColl(list);
-                        say(plural(list.length) + ' put back');
+                        say(undoClear());
                         $('coll-h').focus();
                     } else if (e.target.id === 'coll-merge' || e.target.id === 'coll-drop') {
                         list = e.target.id === 'coll-merge' ? coll.concat(collEarlier) : coll;

@@ -133,7 +133,9 @@ official file draws.
   link to the collection, or "Download all" as one zip of SVG files. The zip
   uses the current colour, stroke and size settings. If two collected icons
   have the same file name, the zip adds each one's category to its name. The
-  collection is remembered in the browser between visits.
+  collection is remembered in the browser between visits. "Clear", on the end
+  of the Collection button, empties it without opening the list; the same
+  button then reads "Undo" until you add another icon.
 - **Colour, Stroke and Size** change every preview and whatever is downloaded
   or copied. Colours are limited to the ct.gov palette. "Reset to official
   style" returns to CT Dark Blue, 2 px stroke.
