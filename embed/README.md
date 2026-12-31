@@ -155,6 +155,14 @@ disk. From the project folder:
 then open http://localhost:8000/embed/. Opened by double-click instead, it
 shows the cards, which is the fallback working.
 
+The header and footer on that page are a picture of ct.gov's and do nothing,
+with one exception: **Language** works. It offers the same 18 languages as
+ct.gov and hands the page to Google's translator, as ct.gov's menu does, so
+the gallery and its search can be tried in another language. That menu belongs
+to the stand-in page (`src/embed/preview.html`), not to the script. It is the
+only thing on the page that contacts another site, and only once a language
+is chosen.
+
 ## What it needs from Sitecore
 
 Nothing is installed in Sitecore: no module, no rendering, no template change

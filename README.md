@@ -183,7 +183,9 @@ official file draws.
   `src/ctgov-frame/`. Only the CSS rules those two pieces use were kept, and
   everything that made them work was taken out: link addresses, scripts, the
   search and translate widgets, and the hover and mobile styles. So they look
-  like the live page but nothing in them can be clicked. Their images are the
+  like the live page but nothing in them can be clicked. (The stand-in page in
+  `embed/` adds one working control on top, Language, so the gallery can be
+  tried in another language; see [embed/README.md](embed/README.md).) Their images are the
   live site's files, saved in `src/assets/ctgov/`. Build with
   `--no-mock-chrome` to leave both out.
 - The header and footer are a fixed desktop layout. On a narrow window they

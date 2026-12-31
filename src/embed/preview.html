@@ -154,6 +154,67 @@
                 text-transform: uppercase;
                 color: #e91c1f;
             }
+            /* The one part of the header that works here: Language. A real button
+   laid over the picture of ct.gov's, and a menu of the same languages. On
+   ct.gov the site's own menu does this; none of it is in the script. */
+            .lang-btn {
+                position: absolute;
+                z-index: 2;
+                padding: 0;
+                border: 0;
+                border-radius: 4px;
+                background: none;
+                cursor: pointer;
+            }
+            .lang-btn:focus-visible {
+                outline: 3px solid #fff;
+                outline-offset: 3px;
+            }
+            .lang-menu {
+                position: absolute;
+                z-index: 1050;
+                min-width: 240px;
+                max-height: calc(100vh - 96px);
+                margin: 0;
+                padding: 16px 0;
+                overflow-y: auto;
+                list-style: none;
+                background: #fff;
+                border: 1px solid #d5dbe5;
+                border-radius: 4px;
+                box-shadow: 0 8px 24px rgba(0, 33, 77, 0.25);
+            }
+            .lang-menu button {
+                display: block;
+                width: 100%;
+                padding: 8px 16px;
+                border: 0;
+                border-left: 3px solid transparent;
+                background: none;
+                font: inherit;
+                line-height: 22px;
+                color: #333;
+                text-align: left;
+                cursor: pointer;
+            }
+            .lang-menu button:hover,
+            .lang-menu button[aria-current='true'] {
+                background: #fafafa;
+                border-left-color: #1f64e5;
+                color: #00214d;
+            }
+            .lang-menu button:focus-visible {
+                outline: 3px solid #1f64e5;
+                outline-offset: -3px;
+            }
+            /* As on ct.gov: Google's own bar across the top stays hidden. */
+            body > .skiptranslate,
+            #google-translate {
+                display: none !important;
+            }
+            body {
+                top: 0 !important;
+            }
         </style>
     </head>
     <body>
@@ -171,6 +232,25 @@
             >
                 <span class="demo">DEMO</span>
             </div>
+            <nav aria-label="Language">
+            <button
+                type="button"
+                class="lang-btn"
+                id="lang-btn"
+                aria-label="Select a language"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-controls="lang-menu"
+                hidden
+            ></button>
+            <ul
+                class="lang-menu notranslate"
+                id="lang-menu"
+                translate="no"
+                aria-label="Languages"
+                hidden
+            ></ul>
+            </nav>
         </div>
 
         <main id="mainContent">
@@ -200,6 +280,117 @@
                 t.parentNode.attachShadow({ mode: 'open' }).appendChild(t.content);
                 t.remove();
             });
+        </script>
+        <script>
+            // The Language menu, so the gallery can be tried in another language. It
+            // does what ct.gov's does: hands the page to Google's website translator.
+            // Nothing is requested from Google until a language is chosen.
+            (function () {
+                var LANGUAGES = [
+                    ['ar', 'Arabic'],
+                    ['zh-CN', 'Chinese (Simplified)'],
+                    ['zh-TW', 'Chinese (Traditional)'],
+                    ['en', 'English'],
+                    ['fr', 'French'],
+                    ['de', 'German'],
+                    ['ht', 'Haitian Creole'],
+                    ['hi', 'Hindi'],
+                    ['it', 'Italian'],
+                    ['ko', 'Korean'],
+                    ['ps', 'Pashto'],
+                    ['pl', 'Polish'],
+                    ['pt', 'Portuguese (Brazil)'],
+                    ['ru', 'Russian'],
+                    ['es', 'Spanish'],
+                    ['tl', 'Filipino'],
+                    ['uk', 'Ukrainian'],
+                    ['vi', 'Vietnamese']
+                ];
+                var frame = document.querySelector('.frame-top'),
+                    header = frame.querySelector('.cgf').shadowRoot,
+                    picture = header && header.getElementById('cg-language-toggle'),
+                    btn = document.getElementById('lang-btn'),
+                    menu = document.getElementById('lang-menu');
+                if (!picture) return;
+
+                // Google's translator keeps the chosen language in this cookie.
+                var chosen = (/(?:^|; )googtrans=\/en\/([^;]+)/.exec(document.cookie) || [])[1] || 'en';
+                menu.innerHTML = LANGUAGES.map(function (l) {
+                    return (
+                        '<li><button type="button" data-language="' +
+                        l[0] +
+                        '"' +
+                        (l[0] === chosen ? ' aria-current="true"' : '') +
+                        '>' +
+                        l[1] +
+                        '</button></li>'
+                    );
+                }).join('');
+
+                // Keep the button exactly over the picture of ct.gov's Language button.
+                function place() {
+                    var f = frame.getBoundingClientRect(),
+                        r = picture.getBoundingClientRect();
+                    btn.hidden = !r.width;
+                    if (!r.width) return open(false);
+                    btn.style.left = r.left - f.left + 'px';
+                    btn.style.top = r.top - f.top + 'px';
+                    btn.style.width = r.width + 'px';
+                    btn.style.height = r.height + 'px';
+                    menu.style.top = r.bottom - f.top + 8 + 'px';
+                    menu.style.right = Math.max(8, f.right - r.right) + 'px';
+                }
+                function open(yes) {
+                    menu.hidden = !yes;
+                    btn.setAttribute('aria-expanded', String(yes));
+                }
+                place();
+                window.addEventListener('resize', place);
+                window.addEventListener('load', place);
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+                // Translated, "Language" becomes a longer or shorter word.
+                if (window.ResizeObserver) new ResizeObserver(place).observe(picture);
+
+                btn.addEventListener('click', function () {
+                    open(menu.hidden);
+                    if (!menu.hidden) (menu.querySelector('[aria-current]') || menu.querySelector('button')).focus();
+                });
+                document.addEventListener('click', function (e) {
+                    if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) open(false);
+                });
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape' && !menu.hidden) {
+                        open(false);
+                        btn.focus();
+                    }
+                });
+                menu.addEventListener('click', function (e) {
+                    var item = e.target.closest('button[data-language]');
+                    if (!item) return;
+                    var code = item.dataset.language,
+                        host = location.hostname.split('.'),
+                        gone = '; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+                    // Forget the old choice wherever the translator may have kept it.
+                    document.cookie = 'googtrans=' + gone;
+                    while (host.length > 1) {
+                        document.cookie = 'googtrans=' + gone + '; domain=.' + host.join('.');
+                        host.shift();
+                    }
+                    if (code !== 'en') document.cookie = 'googtrans=/en/' + code + '; path=/';
+                    location.reload(); // the search, open icon and collection are kept
+                });
+
+                if (chosen === 'en') return;
+                var slot = document.createElement('div');
+                slot.id = 'google-translate';
+                document.body.appendChild(slot);
+                window.standInTranslate = function () {
+                    new google.translate.TranslateElement({ pageLanguage: 'en' }, 'google-translate');
+                };
+                var script = document.createElement('script');
+                script.src = 'https://translate.google.com/translate_a/element.js?cb=standInTranslate';
+                document.body.appendChild(script);
+            })();
         </script>
         <!-- This one line is the whole installation. -->
         <script
