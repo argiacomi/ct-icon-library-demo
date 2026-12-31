@@ -30,6 +30,7 @@ Outputs:
 import argparse
 import base64
 import datetime
+import hashlib
 import io
 import json
 import os
@@ -651,6 +652,13 @@ def build_embed(template, tags_by_cat, fixes, include):
             '</div></div>' % (name.replace("&", "&amp;"), base))
     page = read_embed("preview.html")
     page = page.replace("<!--CARDS-->", "\n                    ".join(cards))
+    # Browsers keep a script for a while. A version in its address, which
+    # changes whenever the script does, makes them fetch the new one at once.
+    tag = 'src="ct-icon-library.js"'
+    if tag not in page:
+        raise SystemExit("src/embed/preview.html has no %s" % tag)
+    version = hashlib.sha256(script.encode("utf-8")).hexdigest()[:8]
+    page = page.replace(tag, 'src="ct-icon-library.js?v=%s"' % version)
     page = INCLUDE_RE.sub(include, page)
     page, _ = embed_assets(page)
     write_file(os.path.join(EMBED_DIR, "index.html"), page)

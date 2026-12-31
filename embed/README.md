@@ -17,6 +17,11 @@ stylesheet, not on ct.gov itself.
 
 That is the whole installation. The page's content stays as it is.
 
+**When you replace the script with a newer one**, change its address too, for
+example by adding a version: `ct-icon-library.js?v=2`. Browsers keep a copy of
+a script for a while, and without a new address some visitors would go on
+seeing the old gallery until their copy expires.
+
 ## What it does when the page opens
 
 1. Finds every link to a `.zip` file inside the page's `<main>`. Each one is a
