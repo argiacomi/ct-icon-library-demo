@@ -1,0 +1,47 @@
+/* Added to the gallery's own CSS (from src/template.html) when it runs inside
+   the ct.gov page. */
+
+/* Start from a clean slate: nothing inherited from the page around it. */
+:host {
+    all: initial;
+    display: block;
+}
+/* The page above already has its own heading and spacing. */
+.intro {
+    padding-top: 0;
+}
+.boot {
+    max-width: var(--col);
+    margin: 0 auto;
+    padding: 24px 12px 64px;
+    font-size: 18px;
+    color: var(--muted);
+}
+/* Above the site's own fixed elements (its sticky bars stop at 1040). */
+.panel {
+    z-index: 1045;
+}
+/* The check view (#check in the address), for whoever maintains the icons. */
+.report {
+    margin-top: 32px;
+    padding-top: 20px;
+    padding-bottom: 32px;
+    font-size: 14.5px;
+    border-top: 1px solid var(--rule);
+}
+.report h2 {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ct-dark-blue);
+}
+.report h3 {
+    margin: 16px 0 4px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ct-dark-blue);
+}
+.report ul {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2 320px;
+}

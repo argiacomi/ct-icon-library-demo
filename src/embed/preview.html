@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <meta
+            name="robots"
+            content="noindex"
+        />
+        <title>Icon Library | CT.gov Design System (handover preview)</title>
+        <link
+            rel="icon"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='12' fill='%2300214D'/%3E%3Ccircle cx='27' cy='27' r='12' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M36 36l11 11' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E"
+        />
+        <!--
+  Built file. Do not edit embed/index.html by hand: edit src/embed/preview.html
+  and run `python3 build.py`.
+
+  This page stands in for the Icon Library page on ct.gov as it is today: a
+  heading and one card per category, each linking to that category's zip.
+  The only addition is the <script> at the bottom. It needs a web server
+  (fetch does not work from file://): run `python3 -m http.server` in the
+  project folder and open http://localhost:8000/embed/
+-->
+        <style>
+            /* ct.gov loads Poppins itself; this stand-in page has to bring its own. */
+            @font-face {
+                font-family: 'Poppins';
+                font-style: normal;
+                font-weight: 400;
+                src: url('__ASSET:fonts/Poppins-Regular-latin.woff2__') format('woff2');
+            }
+            @font-face {
+                font-family: 'Poppins';
+                font-style: normal;
+                font-weight: 600;
+                src: url('__ASSET:fonts/Poppins-SemiBold-latin.woff2__') format('woff2');
+            }
+            :root {
+                --col: 100%;
+            }
+            @media (min-width: 576px) {
+                :root {
+                    --col: 540px;
+                }
+            }
+            @media (min-width: 768px) {
+                :root {
+                    --col: 720px;
+                }
+            }
+            @media (min-width: 992px) {
+                :root {
+                    --col: 960px;
+                }
+            }
+            @media (min-width: 1200px) {
+                :root {
+                    --col: 1140px;
+                }
+            }
+            @media (min-width: 1400px) {
+                :root {
+                    --col: 1320px;
+                }
+            }
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                font-family: Poppins, 'Segoe UI', system-ui, sans-serif;
+                font-size: 16px;
+                line-height: 1.5;
+                color: #333;
+                background: #fff;
+            }
+            .container {
+                width: 100%;
+                max-width: var(--col);
+                margin: 0 auto;
+                padding: 0 12px;
+            }
+            h1 {
+                margin: 24px 0 8px;
+                font-size: 48px;
+                line-height: 1.2;
+                font-weight: 500;
+                color: #00214d;
+            }
+            @media (max-width: 767.98px) {
+                h1 {
+                    font-size: 36px;
+                }
+            }
+            /* The cards, roughly as ct.gov draws them. They are only seen for a
+   moment, or when the gallery can't load. */
+            .row {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 24px;
+                padding: 16px 0 48px;
+            }
+            .cg-c-fcard {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                height: 100%;
+                padding: 20px;
+                border: 1px solid #d5dbe5;
+                border-radius: 4px;
+            }
+            .cg-c-fcard__title {
+                margin: 0;
+                font-size: 20px;
+                font-weight: 600;
+                color: #00214d;
+            }
+            .cg-c-fcard a {
+                margin-top: auto;
+                color: #1f64e5;
+            }
+            /* The ct.gov header and footer: the live page's own markup, inert. */
+            .cgf {
+                display: block;
+                overflow: hidden;
+                user-select: none;
+                cursor: default;
+                isolation: isolate;
+            }
+            .frame-top {
+                position: relative;
+            }
+            .demo-wrap {
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 0;
+                z-index: 1;
+                pointer-events: none;
+            }
+            .demo {
+                display: block;
+                height: 32px;
+                font-size: 24px;
+                font-weight: 700;
+                line-height: 32px;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                color: #e91c1f;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="frame-top">
+            <div
+                class="cgf"
+                aria-hidden="true"
+                inert
+            >
+                <!--INCLUDE:ctgov-frame/header.html-->
+            </div>
+            <div
+                class="container demo-wrap"
+                aria-hidden="true"
+            >
+                <span class="demo">DEMO</span>
+            </div>
+        </div>
+
+        <main id="mainContent">
+            <div class="container">
+                <h1>Ct.gov Design System Icon Library</h1>
+            </div>
+            <div class="container">
+                <div class="row">
+                    <!--CARDS-->
+                </div>
+            </div>
+        </main>
+
+        <div
+            class="cgf"
+            aria-hidden="true"
+            inert
+        >
+            <!--INCLUDE:ctgov-frame/footer.html-->
+        </div>
+
+        <script>
+            // The ct.gov header and footer arrive as declarative shadow roots. Browsers
+            // from before 2024 don't attach those themselves, so do it for them.
+            [].forEach.call(document.querySelectorAll('template[shadowrootmode]'), function (t) {
+                if (t.parentNode.shadowRoot) return;
+                t.parentNode.attachShadow({ mode: 'open' }).appendChild(t.content);
+                t.remove();
+            });
+        </script>
+        <!-- This one line is the whole installation. -->
+        <script
+            src="ct-icon-library.js"
+            defer
+        ></script>
+    </body>
+</html>

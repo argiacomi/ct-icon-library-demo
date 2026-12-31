@@ -7,6 +7,21 @@ or collect several and download them together as one zip. It replaces
 
 Live demo: https://argiacomi.github.io/ct-icon-library-demo/
 
+## Two versions of the same gallery
+
+| | Self-contained page | Script for ct.gov |
+| --- | --- | --- |
+| File | `index.html` | `embed/ct-icon-library.js` |
+| Where the icons come from | Built into the file by `build.py` | Read from ct.gov each time the page opens |
+| When an icon changes | Run the build again | Nothing: replace the zip on ct.gov as now |
+| Use it for | Demos; works offline, by double-click | The real Icon Library page |
+
+Both are made from the same source (`src/template.html`), so they look and
+behave the same. The script is the one meant for handover:
+[embed/README.md](embed/README.md) explains how to install it and what it
+expects. A stand-in for the ct.gov page, running the script, is at
+https://argiacomi.github.io/ct-icon-library-demo/embed/
+
 ## Open it
 
 Double-click `index.html`. That's all: the page is one self-contained file. It
@@ -33,7 +48,10 @@ Needs Python 3.8 or newer and nothing else (standard library only). The script:
 4. merges in the search keywords from `tags.json` and the name fixes from
    `name-corrections.json`;
 5. embeds the font and logo files from `src/assets/`;
-6. writes `index.html`, and `build-report.txt` listing what it found.
+6. writes `index.html`, and `build-report.txt` listing what it found;
+7. writes the script for ct.gov, `embed/ct-icon-library.js`, with a stand-in
+   page to try it on (`embed/index.html` and copies of the zips in
+   `embed/zips/`).
 
 It is safe to run as often as you like. Each run rebuilds the page from
 scratch, so icons that were added to, changed in or removed from the official
@@ -45,6 +63,9 @@ zips are picked up automatically.
 If a download fails, the build uses the cached copy of that zip and says so.
 
 ## Add a new icon
+
+These steps are for the self-contained page. With the script on ct.gov there is
+no rebuild: replacing the zip is enough (see [embed/README.md](embed/README.md)).
 
 1.  Add the SVG to the right category zip on ct.gov, as the design team does now.
 2.  Run `python3 build.py`. The icon now appears in the gallery and can be found
@@ -77,6 +98,10 @@ of `build.py`.
 | `tags.json`             | Search keywords for every icon             | Yes                         |
 | `name-corrections.json` | Display-name fixes for misspelt file names | Yes                         |
 | `build-report.txt`      | What the last build found                  | No                          |
+| `embed/ct-icon-library.js` | The gallery as one script for ct.gov    | No, it is rebuilt each time |
+| `embed/README.md`       | How to install and maintain that script    | Yes                         |
+| `embed/index.html`, `embed/zips/` | A stand-in for the ct.gov page, to try the script on | No, rebuilt each time |
+| `src/embed/`            | The parts only the script needs: reading zips or files in the browser, start-up | Yes, for changes to those |
 | `cache/zips/`           | Downloaded official zips                   | No; safe to delete          |
 
 ### tags.json

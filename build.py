@@ -15,10 +15,17 @@ Inputs, all next to this file:
                             embedded into the page as data: URIs
     tags.json               search keywords per icon, hand-editable
     name-corrections.json   display-name fixes for misspelt file names
+    src/embed/              the parts that are only needed on ct.gov itself:
+                            reading the zips in the browser, and start-up
 Outputs:
-    index.html              the finished page
+    index.html              the finished page, self-contained
     build-report.txt        what the build found (untagged icons, name
                             corrections, non-standard icons, warnings)
+    embed/ct-icon-library.js    the same gallery as one script for the real
+                            Icon Library page on ct.gov: it reads the zips
+                            (or individual SVG files) when the page loads, so
+                            ct.gov needs no build. See embed/README.md.
+    embed/index.html, embed/zips/   a stand-in for that page, to try it on
 """
 import argparse
 import base64
@@ -27,7 +34,9 @@ import io
 import json
 import os
 import re
+import shutil
 import sys
+import textwrap
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -41,6 +50,8 @@ TAGS_FILE = os.path.join(HERE, "tags.json")
 NAMES_FILE = os.path.join(HERE, "name-corrections.json")
 OUT_HTML = os.path.join(HERE, "index.html")
 OUT_REPORT = os.path.join(HERE, "build-report.txt")
+EMBED_SRC = os.path.join(HERE, "src", "embed")
+EMBED_DIR = os.path.join(HERE, "embed")
 
 BASE_URL = ("https://portal.ct.gov/sitecore-center/-/media/sitecore-training/"
             "icons/icon-library/")
@@ -521,6 +532,132 @@ def clean_tags(tags):
 
 
 # --------------------------------------------------------------------------
+# The script for ct.gov (embed/)
+# --------------------------------------------------------------------------
+#
+# The same gallery, packaged as one JavaScript file that the real Icon Library
+# page loads. Nothing about the icons is built in: the script reads them from
+# ct.gov when the page opens. What is built in is the gallery itself (its CSS,
+# HTML and code, taken from src/template.html so there is only one copy to
+# maintain), the search keywords and the name corrections.
+
+def between(text, start, end, what):
+    try:
+        return text.split(start, 1)[1].split(end, 1)[0]
+    except IndexError:
+        raise SystemExit("src/template.html has no %s ... %s block (%s)"
+                         % (start, end, what))
+
+
+def js_literal(value):
+    """A value as JavaScript source, safe even if the script is pasted inline."""
+    text = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    return (text.replace("</", "<\\/").replace("\u2028", "\\u2028")
+            .replace("\u2029", "\\u2029"))
+
+
+def read_embed(name):
+    with open(os.path.join(EMBED_SRC, name), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def write_file(path, text):
+    tmp = path + ".part"
+    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+    os.replace(tmp, path)
+
+
+def build_embed(template, tags_by_cat, fixes, include):
+    os.makedirs(os.path.join(EMBED_DIR, "zips"), exist_ok=True)
+
+    # The gallery's CSS. ct.gov already loads Poppins, so the embedded font
+    # files stay behind; so do the comments.
+    css = between(template, "<style>", "</style>", "the page's CSS")
+    css = re.sub(r"@font-face\s*\{.*?\}", "", css, flags=re.S)
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = read_embed("embed.css") + "\n" + textwrap.dedent(css)
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\n\s*\n+", "\n", css).strip() + "\n"
+    if "__ASSET:" in css:
+        raise SystemExit("the gallery's CSS still needs an embedded file; "
+                         "the ct.gov script can't carry one")
+
+    # The gallery's HTML, without the parts that only the stand-alone page
+    # needs (its own heading, the mock header) and without a second <main>.
+    html = between(template, "<!--GALLERY:START-->", "<!--GALLERY:END-->",
+                   "the gallery's HTML")
+    html = re.sub(r"<!--(MOCK|STANDALONE):START-->.*?<!--\1:END-->", "", html, flags=re.S)
+    html = html.replace("<main", "<div").replace("</main>", "</div>")
+    html = html.replace("__ICON_COUNT__", "")
+    html = re.sub(r"\n\s*\n+", "\n", textwrap.dedent(html)).strip() + "\n"
+
+    gallery = textwrap.dedent(between(template, "/*GALLERY-JS:START*/",
+                                      "/*GALLERY-JS:END*/", "the gallery's code"))
+
+    known = [{"id": cat_id, "name": name, "zip": os.path.basename(path)}
+             for cat_id, name, path in CATEGORIES]
+    ids = {name: cat_id for cat_id, name, _ in CATEGORIES}
+    tags = {}
+    for cat_name, entries in tags_by_cat.items():
+        tags[ids.get(cat_name, slugify(cat_name))] = {
+            key: "|".join(clean_tags(value)) for key, value in entries.items()}
+    sources = read_embed("sources.js")
+    for marker, value in (("/*__KNOWN__*/ []", known), ("/*__TAGS__*/ {}", tags),
+                          ("/*__FIXES__*/ {}", {"names": fixes.get("names", {}),
+                                                "words": fixes.get("words", {})})):
+        if marker not in sources:
+            raise SystemExit("src/embed/sources.js has no %s marker" % marker)
+        sources = sources.replace(marker, js_literal(value))
+
+    script = "\n".join([
+        "/*! CT.gov Design System icon library gallery.",
+        "    Built by build.py from src/template.html and src/embed/. Don't edit",
+        "    this file: change those and run `python3 build.py`.",
+        "    How to install it and what it expects of the page: embed/README.md */",
+        "(function () {",
+        "'use strict';",
+        "",
+        "var CSS = %s;" % js_literal(css),
+        "var HTML = %s;" % js_literal(html),
+        "",
+        read_embed("normalise.js"),
+        sources,
+        "// " + "-" * 74,
+        "// The gallery itself (from src/template.html)",
+        "// " + "-" * 74,
+        gallery.strip(),
+        "",
+        read_embed("boot.js"),
+        "})();",
+        "",
+    ])
+    out_js = os.path.join(EMBED_DIR, "ct-icon-library.js")
+    write_file(out_js, script)
+
+    # A stand-in for the Icon Library page as it is on ct.gov today: one card
+    # per category linking to its zip, plus the one <script> line.
+    cards = []
+    for cat_id, name, path in CATEGORIES:
+        base = os.path.basename(path)
+        src = os.path.join(CACHE_DIR, base)
+        dst = os.path.join(EMBED_DIR, "zips", base)
+        if os.path.exists(src):
+            shutil.copyfile(src, dst)
+        cards.append(
+            '<div class="col"><div class="cg-c-fcard">'
+            '<h3 class="cg-c-fcard__title">%s icons</h3>'
+            '<a href="zips/%s">Download this library (ZIP)</a>'
+            '</div></div>' % (name.replace("&", "&amp;"), base))
+    page = read_embed("preview.html")
+    page = page.replace("<!--CARDS-->", "\n                    ".join(cards))
+    page = INCLUDE_RE.sub(include, page)
+    page, _ = embed_assets(page)
+    write_file(os.path.join(EMBED_DIR, "index.html"), page)
+    return os.path.getsize(out_js)
+
+
+# --------------------------------------------------------------------------
 # Build
 # --------------------------------------------------------------------------
 
@@ -633,6 +770,7 @@ def main():
     # ---- write index.html ------------------------------------------------
     with open(TEMPLATE, encoding="utf-8") as fh:
         page = fh.read()
+    template = page
     if args.no_mock_chrome:
         page = re.sub(r"<!--MOCK:START-->.*?<!--MOCK:END-->", "", page, flags=re.S)
     payload = json.dumps({"built": datetime.date.today().isoformat(),
@@ -657,10 +795,8 @@ def main():
 
     page = INCLUDE_RE.sub(include, page)
     page, embedded = embed_assets(page)
-    tmp = OUT_HTML + ".part"
-    with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(page)
-    os.replace(tmp, OUT_HTML)
+    write_file(OUT_HTML, page)
+    embed_size = build_embed(template, tags_by_cat, fixes, include)
 
     # ---- report ----------------------------------------------------------
     def section(title, lines, empty="None."):
@@ -698,6 +834,8 @@ def main():
 
     print("\nWrote index.html: %d icons in %d categories, %.0f KB"
           % (len(icons), len(categories), os.path.getsize(OUT_HTML) / 1024))
+    print("Wrote embed/ct-icon-library.js (%.0f KB), the script for ct.gov, and "
+          "embed/index.html to try it on" % (embed_size / 1024))
     print("Untagged icons: %d   name corrections: %d   left out: %d   warnings: %d"
           % (len(untagged), len(corrections), len(skipped), len(warnings)))
     if untagged:
