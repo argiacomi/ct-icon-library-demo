@@ -9,6 +9,10 @@ scratch, so icons added to (or removed from) the official zips are picked up.
 
 Inputs, all next to this file:
     src/template.html       the page (HTML, CSS and JavaScript)
+    src/ctgov-frame/        the ct.gov header and footer: a snapshot of the
+                            live page's own markup and the CSS it uses
+    src/assets/             the Poppins font and the ct.gov logos and images,
+                            embedded into the page as data: URIs
     tags.json               search keywords per icon, hand-editable
     name-corrections.json   display-name fixes for misspelt file names
 Outputs:
@@ -17,6 +21,7 @@ Outputs:
                             corrections, non-standard icons, warnings)
 """
 import argparse
+import base64
 import datetime
 import io
 import json
@@ -31,6 +36,7 @@ import zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE_DIR = os.path.join(HERE, "cache", "zips")
 TEMPLATE = os.path.join(HERE, "src", "template.html")
+ASSET_DIR = os.path.join(HERE, "src", "assets")
 TAGS_FILE = os.path.join(HERE, "tags.json")
 NAMES_FILE = os.path.join(HERE, "name-corrections.json")
 OUT_HTML = os.path.join(HERE, "index.html")
@@ -448,6 +454,37 @@ def normalise_svg(raw):
 # Names, slugs, tags
 # --------------------------------------------------------------------------
 
+ASSET_RE = re.compile(r"__ASSET:([A-Za-z0-9_][A-Za-z0-9_./-]*)__")
+ASSET_TYPES = {".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png",
+               ".jpg": "image/jpeg"}
+INCLUDE_RE = re.compile(r"<!--INCLUDE:([A-Za-z0-9_][A-Za-z0-9_./-]*)-->")
+
+
+def embed_assets(page):
+    """Replace each __ASSET:path__ marker with that file from src/assets/ as a
+    data: URI, so the page carries its own fonts and logos and never asks a
+    server for them."""
+    used = []
+
+    def data_uri(match):
+        rel = match.group(1)
+        ext = os.path.splitext(rel)[1].lower()
+        if ".." in rel.split("/") or ext not in ASSET_TYPES:
+            raise SystemExit("src/template.html: can't embed %r" % rel)
+        path = os.path.join(ASSET_DIR, *rel.split("/"))
+        try:
+            with open(path, "rb") as fh:
+                data = fh.read()
+        except OSError as exc:
+            raise SystemExit("src/template.html asks for src/assets/%s: %s" % (rel, exc))
+        if rel not in used:
+            used.append(rel)
+        return "data:%s;base64,%s" % (ASSET_TYPES[ext],
+                                      base64.b64encode(data).decode("ascii"))
+
+    return ASSET_RE.sub(data_uri, page), used
+
+
 def load_json(path, default):
     if not os.path.exists(path):
         return default
@@ -492,7 +529,8 @@ def main():
     parser.add_argument("--offline", action="store_true",
                         help="don't download; build from cache/zips/")
     parser.add_argument("--no-mock-chrome", action="store_true",
-                        help="leave out the mock ct.gov header and footer")
+                        help="leave out the mock ct.gov header and footer "
+                             "(and the ct.gov logos that go with them)")
     args = parser.parse_args()
 
     fixes = load_json(NAMES_FILE, {})
@@ -608,6 +646,17 @@ def main():
         raise SystemExit("src/template.html has no /*__ICON_DATA__*/ marker")
     page = page.replace("/*__ICON_DATA__*/", payload)
     page = page.replace("__ICON_COUNT__", "{:,}".format(len(icons)))
+
+    def include(match):
+        # A snapshot file from src/, such as the ct.gov header.
+        rel = match.group(1)
+        if ".." in rel.split("/"):
+            raise SystemExit("src/template.html: can't include %r" % rel)
+        with open(os.path.join(HERE, "src", *rel.split("/")), encoding="utf-8") as fh:
+            return fh.read().strip()
+
+    page = INCLUDE_RE.sub(include, page)
+    page, embedded = embed_assets(page)
     tmp = OUT_HTML + ".part"
     with open(tmp, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(page)

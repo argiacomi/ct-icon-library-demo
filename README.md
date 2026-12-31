@@ -1,9 +1,9 @@
 # Ct.gov Design System Icon Library: searchable gallery (proof of concept)
 
 A single web page that lets agency website administrators search the 1,228
-official ct.gov icons by name or meaning, preview them, and download one SVG at
-a time. It replaces "download a zip of 100 icons and hope the one you need is
-inside".
+official ct.gov icons by name or meaning, preview them, and download one SVG,
+or collect several and download them together as one zip. It replaces
+"download a zip of 100 icons and hope the one you need is inside".
 
 Live demo: https://argiacomi.github.io/ct-icon-library-demo/
 
@@ -11,7 +11,8 @@ Live demo: https://argiacomi.github.io/ct-icon-library-demo/
 
 Double-click `index.html`. That's all: the page is one self-contained file. It
 needs no server, no internet connection and no installation, and it makes no
-network requests. (The "Download all (.zip)" links under each category heading
+network requests: the icons, the Poppins font and the header logos are all
+inside the file. (The "Download all (.zip)" links under each category heading
 point at the official zips on portal.ct.gov, so those need a connection when
 clicked.)
 
@@ -31,7 +32,8 @@ Needs Python 3.8 or newer and nothing else (standard library only). The script:
    does to each icon");
 4. merges in the search keywords from `tags.json` and the name fixes from
    `name-corrections.json`;
-5. writes `index.html`, and `build-report.txt` listing what it found.
+5. embeds the font and logo files from `src/assets/`;
+6. writes `index.html`, and `build-report.txt` listing what it found.
 
 It is safe to run as often as you like. Each run rebuilds the page from
 scratch, so icons that were added to, changed in or removed from the official
@@ -69,6 +71,9 @@ of `build.py`.
 | `index.html`            | The finished page                          | No, it is rebuilt each time |
 | `build.py`              | The build script                           | Only to add a category      |
 | `src/template.html`     | The page's HTML, CSS and JavaScript        | Yes, for design changes     |
+| `src/assets/fonts/`     | Poppins (weights 400 and 600) and its licence | No                       |
+| `src/ctgov-frame/`      | The ct.gov header and footer, copied from the live page | No             |
+| `src/assets/ctgov/`     | Logos, icons and flags used by the header and footer | No                |
 | `tags.json`             | Search keywords for every icon             | Yes                         |
 | `name-corrections.json` | Display-name fixes for misspelt file names | Yes                         |
 | `build-report.txt`      | What the last build found                  | No                          |
@@ -118,8 +123,17 @@ official file draws.
   to the search box, and the Down arrow to move from the box into the results.
 - **Categories** filter the grid; during a search they show how many matches
   each category has.
-- **Select an icon** to open its details: Download SVG, Copy SVG code, Copy
-  link, and its keywords (select one to search for it). `Esc` closes the panel.
+- **Select an icon** to open its details: Download SVG, Add to collection, Copy
+  SVG code, Copy link, and its keywords (select one to search for it). `Esc`
+  closes the panel.
+- **Collection**: the + button in the corner of each icon (or "Add to
+  collection" in its details) gathers icons across as many searches as you
+  like. The Collection button beside the search box shows how many you have
+  and opens the list, where you can remove one, clear all (with undo), copy a
+  link to the collection, or "Download all" as one zip of SVG files. The zip
+  uses the current colour, stroke and size settings. If two collected icons
+  have the same file name, the zip adds each one's category to its name. The
+  collection is remembered in the browser between visits.
 - **Colour, Stroke and Size** change every preview and whatever is downloaded
   or copied. Colours are limited to the ct.gov palette. "Reset to official
   style" returns to CT Dark Blue, 2 px stroke.
@@ -127,14 +141,28 @@ official file draws.
   screen pixels at any size, instead of thickening and thinning as the icon is
   scaled. The downloaded file carries `vector-effect="non-scaling-stroke"` on
   each shape.
-- **Links**: the address bar always reflects the current search, category and
-  open icon (for example `index.html#q=mail&icon=communication/send-mail`), so
-  a link can be sent to answer "which icon should I use?".
+- **Links**: the address bar always reflects the current search, category,
+  open icon and collection (for example
+  `index.html#q=mail&icon=communication/send-mail` or
+  `index.html#c=communication/phone,time-maps/calendar&view=collection`), so
+  one link can answer "which icon should I use?" for one icon or for five.
+  Opening a link that lists a collection replaces your own; anything you had
+  that is not in the link is set aside, and the collection view offers to add
+  it back.
 
 ## Notes
 
-- The header and footer are a non-clickable mock-up of ct.gov, for the demo.
-  Build with `--no-mock-chrome` to leave them out.
-- The page uses the Poppins font if it is installed on the viewer's computer
-  and otherwise falls back to a similar system font, because the page loads
-  nothing from the network.
+- The header and footer are the live ct.gov page's own HTML and CSS, copied
+  from the Icon Library page at a desktop width and saved in
+  `src/ctgov-frame/`. Only the CSS rules those two pieces use were kept, and
+  everything that made them work was taken out: link addresses, scripts, the
+  search and translate widgets, and the hover and mobile styles. So they look
+  like the live page but nothing in them can be clicked. Their images are the
+  live site's files, saved in `src/assets/ctgov/`. Build with
+  `--no-mock-chrome` to leave both out.
+- The header and footer are a fixed desktop layout. On a narrow window they
+  are cropped instead of turning into the mobile menu.
+- The typeface is Poppins, as on ct.gov, which loads weights 400 and 600 from
+  Google Fonts. The same two files (Latin subset) are in `src/assets/fonts/`
+  and are embedded in the page. Poppins is open source under the SIL Open Font
+  License 1.1; the licence text is in `src/assets/fonts/OFL.txt`.

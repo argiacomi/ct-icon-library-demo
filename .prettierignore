@@ -3,3 +3,5 @@ index.html
 build-report.txt
 # Kept one icon per line on purpose, so it is easy to edit by hand.
 tags.json
+# Copied from the live ct.gov page; leave it as captured.
+src/ctgov-frame/
