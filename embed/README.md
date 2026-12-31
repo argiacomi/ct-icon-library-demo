@@ -197,10 +197,10 @@ What the script does and does not do, for a security or platform review:
 - **Caching.** The site lets browsers keep a zip for 30 minutes, so a returning
   visitor sees a replaced zip within half an hour.
 - **Language menu.** The site's translator (Google's website translator) does
-  translate the gallery: tested in Spanish on the stand-in page, where names,
-  headings and buttons were translated and everything still worked. Search
-  matches the English names and keywords only, and downloaded files keep their
-  English names.
+  translate the gallery: tested on the stand-in page, where names, headings
+  and buttons were translated and everything still worked. Search then works
+  in the chosen language too (see "Search in other languages" below).
+  Downloaded files keep their English names.
 - **Removing it.** Delete the script tag. The page is then exactly what it is
   today.
 
@@ -214,7 +214,45 @@ What the script does and does not do, for a security or platform review:
    line starting `[ct-icon-library]`.
 4. Add `#check` to the address. It should list no files left out.
 5. Open the page in the Experience Editor. The cards should be there to edit.
-6. Choose another language in the site's Language menu.
+6. Choose Spanish in the site's Language menu, wait a few seconds, and search
+   for "basura". It should find the bin icons.
+
+## Search in other languages
+
+When a visitor picks a language in the site's Language menu, search matches
+words in that language as well as in English: in Spanish, "basura" finds the
+bin icons and "telefono" (with or without the accent) finds the phones.
+
+It needs no translation service, no key and no set-up. The translator only
+translates text that is in the page, so while the page is translated the
+gallery adds its names and keywords to the page, out of sight, and the
+translator translates them along with everything else. Search reads the
+result. The words a visitor types never leave their browser.
+
+Tested on the stand-in page with Google's translator in Spanish, French,
+Chinese and Arabic. It has not been tried on ct.gov itself.
+
+- **It takes a few seconds.** The translated words arrive four or five seconds
+  after the language is chosen. Until then search is English-only.
+- **It is as good as the translation.** Each keyword is translated on its own,
+  word for word. Common words work well. A visitor's word for something may
+  differ from the translator's ("poubelle" found nothing in French, because
+  the translator chose another word for "trash"), and languages that attach
+  "the" to the noun, such as Arabic, find fewer matches.
+- **It depends on how Google's translator behaves today.** It translates text
+  that is inside the window even when it is invisible, one element at a time.
+  Google does not document that. If it changes, nothing breaks: search goes
+  back to English-only.
+- **More is sent to Google.** The translator sends the text it translates to
+  Google, as it does for the rest of the page. The word list adds about 42 KB
+  of icon names and keywords, once per visit in another language.
+- **English visitors are unaffected.** The list is only added while the page is
+  translated, and English searches give the same results as before.
+
+If a guaranteed result matters more than no set-up, the alternative is to send
+what the visitor types to a translation service (Google Cloud Translation, for
+example) and search for the English it returns. That needs an account, a key
+and a decision about sending visitors' searches to a third party.
 
 ## Accessibility
 
@@ -255,7 +293,7 @@ What has not been tested:
 - **Browsers.** Reading zips needs Chrome or Edge 103, Firefox 113 or
   Safari 16.4, or newer. Older browsers get the cards. Reading individual
   files works in older browsers too.
-- **Size.** The script is 232 KB, about 63 KB once the server compresses it.
+- **Size.** The script is 237 KB, about 65 KB once the server compresses it.
 - **One style.** Every icon is shown and downloaded in the official style,
   CT Dark Blue with a 2 px stroke. Visitors cannot change colour, stroke or
   size. If the official colour ever changes, edit `BRAND` and `--ic` in

@@ -146,6 +146,9 @@ official file draws.
 
 - **Search** matches icon names, keywords and category names. Press `/` to jump
   to the search box, and the Down arrow to move from the box into the results.
+  On a page translated by Google's website translator (ct.gov's Language
+  menu), it also matches words in the visitor's language; see
+  [embed/README.md](embed/README.md).
 - **Categories** filter the grid; during a search they show how many matches
   each category has.
 - **Select an icon** to open its details: Download SVG, Add to collection, Copy

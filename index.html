@@ -148,6 +148,34 @@
                 white-space: nowrap;
                 border: 0;
             }
+            /* Names and keywords put in the page for a page translator to translate
+   (see "Searching in another language" in the script). It has to be inside
+   the window for the translator to reach it; it is never seen, read out or
+   clickable. Each word is a fixed 3 by 2 px box so the whole list fits in
+   any window, whatever the font size. */
+            .xl {
+                position: fixed;
+                top: 0;
+                left: 0;
+                z-index: -1;
+                display: flex;
+                flex-wrap: wrap;
+                align-content: flex-start;
+                gap: 1px;
+                width: 100vw;
+                height: 100vh;
+                overflow: hidden;
+                visibility: hidden;
+                pointer-events: none;
+            }
+            .xl span {
+                width: 3px;
+                height: 2px;
+                overflow: hidden;
+                font-size: 1px;
+                line-height: 1;
+                white-space: nowrap;
+            }
             .wrap {
                 width: 100%;
                 max-width: var(--col);
@@ -2046,10 +2074,14 @@ Connecticut
                         }[c];
                     });
                 }
+                // Lower case, accents dropped, split into words. Letters of any alphabet
+                // count, so a search typed in another language can be matched too.
                 function words(s) {
                     return s
+                        .normalize('NFD')
+                        .replace(/[\u0300-\u036f]/g, '')
                         .toLowerCase()
-                        .split(/[^a-z0-9]+/)
+                        .split(/[^\p{L}\p{N}\p{M}]+/u)
                         .filter(Boolean);
                 }
                 function uniq(list) {
@@ -2092,7 +2124,11 @@ Connecticut
                         // plain interface icon ahead of a specialised one that scores the same.
                         lift: cat.id === 'interface' ? 3 : 0,
                         inc: false, // in the collection
-                        el: null
+                        el: null,
+                        // Its name and its keywords in the visitor's language, while the
+                        // page is translated (see "Searching in another language").
+                        xn: null,
+                        xt: null
                     };
                     if (r[5] != null) setSvg(ic, r[5], r[6]);
                     return ic;
@@ -2331,8 +2367,22 @@ Connecticut
                             if (prefix && ic.cw[n].indexOf(t) === 0) s = Math.max(s, 12);
                         }
                     }
+                    // The same three again in the visitor's language.
+                    if (s < 100 && ic.xn) s = Math.max(s, wordScore(ic.xn, t, prefix, 100, 80));
+                    if (s < 60 && ic.xt) s = Math.max(s, wordScore(ic.xt, t, prefix, 60, 45));
+                    if (!s && catWords[ic.cat]) s = wordScore(catWords[ic.cat], t, prefix, 20, 12);
                     return s;
                 }
+                function wordScore(list, t, prefix, exact, starts) {
+                    var s = 0,
+                        n;
+                    for (n = 0; n < list.length; n++) {
+                        if (list[n] === t) return exact;
+                        if (prefix && list[n].indexOf(t) === 0) s = starts;
+                    }
+                    return s;
+                }
+                var catWords = []; // each category's name in the visitor's language
                 function score(ic, tokens, joined) {
                     var total = 0,
                         n,
@@ -2438,15 +2488,24 @@ Connecticut
                         resultGrid.hidden = !shown;
                         $('resultbar').hidden = !shown;
                         $('empty').hidden = !!shown;
-                        var quoted = '“' + state.q.trim() + '”';
-                        label = shown
-                            ? nf.format(shown) +
-                              (shown === 1 ? ' icon matches ' : ' icons match ') +
-                              quoted +
-                              (catName ? ' in ' + catName : '')
-                            : 'No icons match ' + quoted + (catName ? ' in ' + catName : '');
-                        $('result-h').textContent = label;
-                        $('empty-h').textContent = label;
+                        var quoted = '“' + state.q.trim() + '”',
+                            lead = shown
+                                ? nf.format(shown) +
+                                  (shown === 1 ? ' icon matches ' : ' icons match ')
+                                : 'No icons match ',
+                            tail = catName ? ' in ' + catName : '';
+                        label = lead + quoted + tail;
+                        // A page translator leaves the visitor's own words as typed. The
+                        // spaces go inside the span, or the translator closes them up.
+                        var labelHtml =
+                            esc(lead.trim()) +
+                            '<span class="notranslate" translate="no"> ' +
+                            esc(quoted) +
+                            (tail ? ' ' : '') +
+                            '</span>' +
+                            esc(tail.trim());
+                        $('result-h').innerHTML = labelHtml;
+                        $('empty-h').innerHTML = labelHtml;
                         var others = total - shown,
                             allBtn = $('all-cats');
                         allBtn.hidden = !(state.cat !== null && others > 0 && shown);
@@ -3429,6 +3488,92 @@ Connecticut
                 // The font arrives a moment after the first layout and can change the
                 // toolbar's height, so measure again once it is in.
                 if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+                // ---------- Searching in another language ----------
+                // ct.gov's Language menu is Google's website translator, which rewrites
+                // the text of the page in the visitor's language. Search should then
+                // match the words the visitor sees and types. The translator only works
+                // on text that is in the page, so every name and keyword is put there,
+                // out of sight, one to an element. It translates them like any other
+                // text; what it writes is read back and searched alongside the English.
+                // Nothing is sent anywhere by this page itself, and if the translator
+                // ever stops translating the list, search is English-only, as before.
+                var vocab = null, // every category, name and keyword, once each
+                    vocabEl = null,
+                    vocabTimer = 0;
+                function isTranslated() {
+                    return /\btranslated-(ltr|rtl)\b/.test(document.documentElement.className);
+                }
+                function readVocab() {
+                    var said = Object.create(null),
+                        kids = vocabEl ? vocabEl.children : [];
+                    if (kids.length === vocab.length)
+                        vocab.forEach(function (k, n) {
+                            var w = words(kids[n].textContent);
+                            if (w.length && w.join(' ') !== words(k).join(' ')) said[k] = w;
+                        });
+                    function wordsFor(list) {
+                        var out = [];
+                        list.forEach(function (k) {
+                            if (said[k]) out.push.apply(out, said[k]);
+                        });
+                        return out.length ? uniq(out) : null;
+                    }
+                    icons.forEach(function (ic) {
+                        ic.xn = wordsFor([ic.name]);
+                        ic.xt = wordsFor(ic.tags);
+                    });
+                    cats.forEach(function (cat, ci) {
+                        catWords[ci] = wordsFor([cat.name]);
+                    });
+                    if (state.q) render({ keepUrl: true });
+                }
+                function syncVocab() {
+                    if (isTranslated() === !!vocabEl) return;
+                    if (vocabEl) {
+                        vocabEl.remove();
+                        vocabEl = null;
+                        readVocab(); // back to English: forget the translated words
+                        return;
+                    }
+                    if (!vocab) {
+                        var seen = Object.create(null);
+                        vocab = [];
+                        var add = function (k) {
+                            if (k && !seen[k]) {
+                                seen[k] = true;
+                                vocab.push(k);
+                            }
+                        };
+                        cats.forEach(function (cat) {
+                            add(cat.name);
+                        });
+                        icons.forEach(function (ic) {
+                            add(ic.name);
+                            ic.tags.forEach(add);
+                        });
+                    }
+                    vocabEl = document.createElement('div');
+                    vocabEl.className = 'xl';
+                    vocabEl.setAttribute('aria-hidden', 'true');
+                    vocabEl.innerHTML = vocab
+                        .map(function (k) {
+                            return '<span>' + esc(k) + '</span>';
+                        })
+                        .join('');
+                    page.appendChild(vocabEl);
+                    new MutationObserver(function () {
+                        clearTimeout(vocabTimer);
+                        vocabTimer = setTimeout(readVocab, 500);
+                    }).observe(vocabEl, { subtree: true, childList: true, characterData: true });
+                }
+                if (window.MutationObserver) {
+                    new MutationObserver(syncVocab).observe(document.documentElement, {
+                        attributes: true,
+                        attributeFilter: ['class']
+                    });
+                    syncVocab();
+                }
 
                 // For checking the build from the console or a test script.
                 window.CTIcons = {
