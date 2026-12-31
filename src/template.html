@@ -56,11 +56,10 @@
      with 12px of padding each side. The header and the gallery share it. */
                 --col: 100%;
 
-                /* Customiser state. JavaScript changes these three and nothing else. */
-                --ic: #00214d; /* icon colour */
-                --k: 1; /* stroke multiplier: chosen width / official width */
-                --sz: 24px; /* preview size */
-                --tile: transparent;
+                /* The one official look: every icon is drawn in this colour, at this
+     size, with a 2px stroke. */
+                --ic: #00214d;
+                --sz: 24px;
                 --toolbar-h: 124px;
                 --panel-w: clamp(340px, 28vw, 400px);
             }
@@ -195,7 +194,7 @@
                 color: var(--ct-dark-gray);
             }
 
-            /* ---------- Toolbar: search and customiser ---------- */
+            /* ---------- Toolbar: search and collection ---------- */
             .toolbar {
                 position: sticky;
                 top: 0;
@@ -281,9 +280,6 @@
             }
             #clear:hover {
                 background: var(--ct-light-blue);
-            }
-            #custom-toggle {
-                display: none;
             }
 
             /* The collection count lives in the sticky toolbar, so it is on screen
@@ -376,207 +372,6 @@
                 animation: bump 0.25s ease-out;
             }
 
-            .custom {
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                gap: 8px 22px;
-                margin: 10px 0 0;
-                padding: 0;
-                border: 0;
-                min-width: 0;
-            }
-            .custom legend {
-                float: left;
-                padding: 0;
-                margin-right: 0;
-            }
-            .ctl {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                min-height: 36px;
-            }
-            .ctl-label,
-            .custom legend {
-                font-size: 13px;
-                font-weight: 600;
-                letter-spacing: 0.02em;
-                color: var(--ct-dark-blue);
-            }
-            .swatches {
-                display: flex;
-                align-items: center;
-                gap: 7px;
-            }
-            .swatches .sep {
-                width: 1px;
-                height: 22px;
-                background: var(--rule);
-                margin: 0 3px;
-            }
-            .sw {
-                position: relative;
-                display: block;
-                width: 22px;
-                height: 22px;
-                cursor: pointer;
-            }
-            .sw input {
-                position: absolute;
-                inset: 0;
-                width: 100%;
-                height: 100%;
-                margin: 0;
-                opacity: 0;
-                cursor: pointer;
-            }
-            .sw .dot {
-                display: block;
-                width: 22px;
-                height: 22px;
-                border-radius: 50%;
-                background: var(--c);
-                border: 1px solid rgba(0, 33, 77, 0.45);
-            }
-            .sw input:checked + .dot {
-                box-shadow:
-                    0 0 0 2px #fff,
-                    0 0 0 4px var(--ct-dark-blue);
-            }
-            .sw input:focus-visible + .dot {
-                outline: 3px solid var(--ct-blue);
-                outline-offset: 5px;
-            }
-            .colour-name {
-                font-size: 13px;
-                color: var(--muted);
-                min-width: 15ch;
-            }
-            .ctl input[type='range'] {
-                width: 104px;
-                accent-color: var(--ct-bold-blue);
-            }
-            .ctl output {
-                font-size: 13px;
-                color: var(--muted);
-                min-width: 5.5ch;
-                font-variant-numeric: tabular-nums;
-            }
-            #reset {
-                margin-left: auto;
-                height: 34px;
-                padding: 0 14px;
-                font-size: 14px;
-                font-weight: 500;
-                color: var(--ct-bold-blue);
-                background: #fff;
-                border: 1.5px solid var(--ct-bold-blue);
-                border-radius: 4px;
-            }
-            #reset .short {
-                display: none;
-            }
-            /* The customiser tightens in steps (set by fitCustom) to stay on one row. */
-            .fit1 #reset .long,
-            .fit2 .colour-name {
-                display: none;
-            }
-            .fit1 #reset .short {
-                display: inline;
-            }
-            .custom.fit3 {
-                gap: 8px 14px;
-            }
-            .fit3 .ctl input[type='range'] {
-                width: 84px;
-            }
-            .fit4 .swatches {
-                gap: 5px;
-            }
-            .fit4 .sw,
-            .fit4 .sw .dot {
-                width: 20px;
-                height: 20px;
-            }
-            .fit4 .ctl input[type='range'] {
-                width: 72px;
-            }
-            .fit5 #reset {
-                display: none;
-            }
-
-            /* Switch: a checkbox with role="switch", drawn as a track and knob. */
-            .switch {
-                position: relative;
-                display: inline-flex;
-                align-items: center;
-                gap: 10px;
-                cursor: pointer;
-            }
-            .switch input {
-                position: absolute;
-                left: 0;
-                top: 50%;
-                width: 36px;
-                height: 20px;
-                margin: 0;
-                transform: translateY(-50%);
-                opacity: 0;
-                cursor: pointer;
-            }
-            .switch .track {
-                position: relative;
-                flex: none;
-                width: 36px;
-                height: 20px;
-                border-radius: 999px;
-                background: #fff;
-                border: 1.5px solid #5b6780;
-                transition:
-                    background-color 0.12s,
-                    border-color 0.12s;
-            }
-            .switch .track::after {
-                content: '';
-                position: absolute;
-                top: 2px;
-                left: 2px;
-                width: 13px;
-                height: 13px;
-                border-radius: 50%;
-                background: #5b6780;
-                transition:
-                    transform 0.12s,
-                    background-color 0.12s;
-            }
-            .switch input:checked + .track {
-                background: var(--ct-bold-blue);
-                border-color: var(--ct-bold-blue);
-            }
-            .switch input:checked + .track::after {
-                transform: translateX(16px);
-                background: #fff;
-            }
-            .switch input:focus-visible + .track {
-                outline: 3px solid var(--ct-blue);
-                outline-offset: 3px;
-            }
-            #reset:hover:not(:disabled) {
-                background: var(--tint);
-            }
-            #reset:disabled {
-                color: #6b7280;
-                border-color: var(--rule);
-                cursor: default;
-            }
-            .official {
-                font-size: 13px;
-                color: var(--muted);
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-            }
 
             /* ---------- Layout ---------- */
             .layout {
@@ -733,7 +528,7 @@
                 min-width: 0;
                 border-radius: 8px;
                 /* Off-screen icons are skipped until they scroll into view, which keeps
-     filtering and recolouring 1,200 icons instant. Every cell has the same
+     filtering 1,200 icons instant. Every cell has the same
      height (the name always reserves two lines), so the page doesn't jump. */
                 content-visibility: auto;
                 contain-intrinsic-size: 96px calc(var(--sz) + 78.5px); /* padding + tile + gap + two lines of name */
@@ -750,15 +545,6 @@
                 border: 0;
                 border-radius: 8px;
                 text-align: center;
-            }
-            .measure-all .cell {
-                content-visibility: visible;
-            }
-            /* Non-scaling stroke: lines keep their thickness in screen pixels whatever
-   size the icon is drawn at. It is not inherited, so it goes on every shape. */
-            .nss .cell svg.i *,
-            .nss .preview svg.i * {
-                vector-effect: non-scaling-stroke;
             }
             .cell:hover {
                 background: var(--tint);
@@ -833,7 +619,6 @@
                 place-items: center;
                 padding: 8px;
                 border-radius: 8px;
-                background: var(--tile);
             }
             /* An icon whose file hasn't arrived yet (only when icons are fetched one
    by one), and one whose file could not be read. */
@@ -857,7 +642,7 @@
                 color: var(--ic);
                 fill: none;
                 stroke: currentColor;
-                stroke-width: calc(var(--k) * 2px);
+                stroke-width: 2px;
                 stroke-linecap: round;
                 stroke-linejoin: round;
             }
@@ -969,10 +754,6 @@
                 border: 1px solid var(--rule);
                 background: var(--ct-light-gray);
             }
-            .on-dark .preview {
-                background: var(--ct-dark-blue);
-                border-color: var(--ct-dark-blue);
-            }
             .preview svg.i {
                 width: 132px;
                 height: 132px;
@@ -1072,13 +853,6 @@
                 background: var(--ct-light-gray);
                 border-left: 3px solid var(--rule);
                 border-radius: 0 4px 4px 0;
-            }
-            .style-note.changed {
-                border-left-color: #ba5803;
-                background: #fff7ed;
-            }
-            .style-note .linkbtn {
-                font-size: 13.5px;
             }
             .panel h3 {
                 margin-top: 22px;
@@ -1202,7 +976,7 @@
             }
 
             /* On wide windows an open panel takes a column of its own, so it never
-   covers the customiser or the icons. The page column keeps its left edge
+   covers the search box or the icons. The page column keeps its left edge
    (in line with the header) and gives up width on the right. */
             @media (min-width: 761px) {
                 .panel-open .gal .wrap {
@@ -1292,30 +1066,6 @@
                 .kbd {
                     display: none;
                 }
-                /* Two square buttons beside the search box: customise and collection. */
-                #custom-toggle {
-                    display: grid;
-                    place-items: center;
-                    flex: none;
-                    width: 52px;
-                    height: 52px;
-                    padding: 0;
-                    color: var(--ct-dark-blue);
-                    background: #fff;
-                    border: 2px solid var(--ct-dark-blue);
-                    border-radius: 6px;
-                }
-                #custom-toggle[aria-expanded='true'] {
-                    background: var(--tint);
-                }
-                #custom-toggle svg {
-                    width: 22px;
-                    height: 22px;
-                    fill: none;
-                    stroke: currentColor;
-                    stroke-width: 2;
-                    stroke-linecap: round;
-                }
                 #coll-btn {
                     gap: 6px;
                     padding: 0 8px 0 10px;
@@ -1325,22 +1075,6 @@
                 }
                 #coll-quick {
                     padding: 0 9px;
-                }
-                .custom {
-                    display: none;
-                }
-                .custom.show {
-                    display: flex;
-                }
-                .custom .ctl {
-                    flex-wrap: wrap;
-                    width: 100%;
-                }
-                .swatches {
-                    flex-wrap: wrap;
-                }
-                #reset {
-                    margin-left: 0;
                 }
                 .grid {
                     grid-template-columns: repeat(
@@ -1377,10 +1111,6 @@
                 #coll-count.bump {
                     animation: none;
                 }
-                .switch .track,
-                .switch .track::after {
-                    transition: none;
-                }
             }
             @media (forced-colors: active) {
                 .cell.cur {
@@ -1394,13 +1124,6 @@
                     forced-color-adjust: none;
                     background: Highlight;
                     color: HighlightText;
-                }
-                .sw input:checked + .dot {
-                    outline: 3px solid Highlight;
-                    outline-offset: 2px;
-                }
-                .switch input:checked + .track {
-                    background: Highlight;
                 }
             }
         </style>
@@ -1510,31 +1233,6 @@
                                 Clear<span class="vh"> search</span>
                             </button>
                         </div>
-                        <button
-                            type="button"
-                            id="custom-toggle"
-                            aria-expanded="false"
-                            aria-controls="custom"
-                            aria-label="Customise icons"
-                            title="Customise"
-                        >
-                            <svg
-                                viewBox="0 0 24 24"
-                                aria-hidden="true"
-                            >
-                                <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
-                                <circle
-                                    cx="15"
-                                    cy="7"
-                                    r="2"
-                                />
-                                <circle
-                                    cx="9"
-                                    cy="17"
-                                    r="2"
-                                />
-                            </svg>
-                        </button>
                         <div class="coll-group" id="coll-group">
                         <button
                             type="button"
@@ -1566,97 +1264,6 @@
                             Clear
                         </button>
                         </div>
-                    </div>
-                    <div
-                        class="custom"
-                        id="custom"
-                        role="group"
-                        aria-label="Customise icons"
-                    >
-                        <div class="ctl">
-                            <span
-                                class="ctl-label"
-                                id="colour-label"
-                                >Colour</span
-                            >
-                            <div
-                                class="swatches"
-                                id="swatches"
-                                role="radiogroup"
-                                aria-labelledby="colour-label"
-                            ></div>
-                            <span
-                                class="colour-name"
-                                id="colour-name"
-                            ></span>
-                        </div>
-                        <div class="ctl">
-                            <label
-                                class="ctl-label"
-                                for="stroke"
-                                >Stroke</label
-                            >
-                            <input
-                                id="stroke"
-                                type="range"
-                                min="0.5"
-                                max="3"
-                                step="0.25"
-                                value="2"
-                            />
-                            <output
-                                id="stroke-out"
-                                for="stroke"
-                                >2 px</output
-                            >
-                        </div>
-                        <div class="ctl">
-                            <label
-                                class="ctl-label"
-                                for="size"
-                                >Size</label
-                            >
-                            <input
-                                id="size"
-                                type="range"
-                                min="24"
-                                max="96"
-                                step="4"
-                                value="24"
-                            />
-                            <output
-                                id="size-out"
-                                for="size"
-                                >24 px</output
-                            >
-                        </div>
-                        <div class="ctl">
-                            <label
-                                class="switch"
-                                for="nss"
-                                title="Keep lines the same thickness at any size"
-                            >
-                                <input
-                                    type="checkbox"
-                                    role="switch"
-                                    id="nss"
-                                />
-                                <span
-                                    class="track"
-                                    aria-hidden="true"
-                                ></span>
-                                <span class="ctl-label">Non-scaling stroke</span>
-                            </label>
-                        </div>
-                        <button
-                            type="button"
-                            id="reset"
-                            aria-label="Reset to official style"
-                            disabled
-                        >
-                            <span class="long">Reset to official style</span
-                            ><span class="short">Reset</span>
-                        </button>
                     </div>
                 </div>
             </div>
@@ -1843,7 +1450,9 @@
                 <p
                     class="style-note"
                     id="style-note"
-                ></p>
+                >
+                    Official style: CT Dark Blue, 2 px stroke. The file scales to any size.
+                </p>
                 <h3 id="tags-h">Keywords</h3>
                 <div
                     class="tags"
@@ -1936,7 +1545,9 @@
                 <p
                     class="style-note"
                     id="coll-style-note"
-                ></p>
+                >
+                    Official style: CT Dark Blue, 2 px stroke. The files scale to any size.
+                </p>
                 <ul
                     class="coll-list"
                     id="coll-list"
@@ -1995,30 +1606,15 @@
                 function ctIconGallery(DATA, env) {
                 var doc = env.root,
                     page = env.page;
-                // The defaults. Size is only the preview size: at the default, a downloaded
-                // file carries no width or height, exactly like the official file.
-                var OFFICIAL = { colour: 'dark-blue', stroke: 2, size: 24 };
-
-                // Swatches are the CT.gov design system palette, plus white for icons that
-                // sit on a dark background. No free colour picker, on purpose.
-                var COLOURS = [
-                    { id: 'dark-blue', name: 'CT Dark Blue', hex: '#00214D' },
-                    { id: 'bold-blue', name: 'CT Bold Blue', hex: '#003D9C' },
-                    { id: 'blue', name: 'CT Blue', hex: '#1F64E5' },
-                    { id: 'dark-gray', name: 'CT Dark Gray', hex: '#333333' },
-                    { id: 'brown', name: 'CT Brown', hex: '#BA5803' },
-                    { id: 'red', name: 'CT Red', hex: '#E91C1F' },
-                    { id: 'orange', name: 'CT Orange', hex: '#F27124' },
-                    { id: 'yellow', name: 'CT Yellow', hex: '#FAAA19' },
-                    { id: 'light-blue', name: 'CT Light Blue', hex: '#C6D4FB' },
-                    { id: 'light-gray', name: 'CT Light Gray', hex: '#F8F8F8' },
-                    { id: 'white', name: 'White', hex: '#FFFFFF' }
-                ];
+                // Every icon is shown and downloaded in the one official style: CT Dark
+                // Blue with a 2 px stroke. A downloaded file carries no width or height,
+                // exactly like the official file, so it scales to any size.
+                var BRAND = '#00214D';
 
                 var $ = function (id) {
                     return doc.getElementById(id);
                 };
-                var root = page; // carries the CSS variables the customiser changes
+                var root = page; // carries the CSS variables that follow the window's size
                 var noop = function () {};
                 var nf = new Intl.NumberFormat('en-US');
                 var cats = DATA.categories;
@@ -2026,10 +1622,6 @@
                     q: '',
                     cat: null,
                     icon: null,
-                    colour: COLOURS[0],
-                    stroke: 2,
-                    size: 24,
-                    nss: false,
                     view: null // which side panel is open: null, 'icon' or 'coll'
                 };
 
@@ -2055,22 +1647,6 @@
                         return list.indexOf(w) === i;
                     });
                 }
-                function num(v) {
-                    return String(+(+v).toFixed(4));
-                }
-
-                // WCAG contrast of a colour against white. The design system asks for 3:1
-                // for icons, so anything lower is previewed on CT Dark Blue instead.
-                function contrastOnWhite(hex) {
-                    var c = [1, 3, 5].map(function (i) {
-                        var v = parseInt(hex.substr(i, 2), 16) / 255;
-                        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-                    });
-                    return 1.05 / (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] + 0.05);
-                }
-                COLOURS.forEach(function (c) {
-                    c.dark = contrastOnWhite(c.hex) < 3;
-                });
 
                 // ---------- Icons ----------
                 var STOP = { and: 1, or: 1, of: 1, the: 1, a: 1, in: 1, to: 1, with: 1, on: 1 };
@@ -2090,7 +1666,6 @@
                         tags: tags,
                         svg: null, // the cleaned drawing, once it is here
                         vb: DATA.viewBox,
-                        live: '', // the same drawing, wired to the stroke control
                         url: r[7] || null, // where to fetch it from, if it isn't here yet
                         wait: null,
                         bad: false,
@@ -2115,11 +1690,6 @@
                 function setSvg(ic, svg, viewBox) {
                     ic.svg = svg;
                     ic.vb = viewBox || DATA.viewBox;
-                    // Shapes with their own stroke width scale with the stroke control too.
-                    ic.live = svg.replace(
-                        / stroke-width="([\d.]+)"/g,
-                        ' style="stroke-width:calc(var(--k)*$1px)"'
-                    );
                 }
                 var byId = {};
                 icons.forEach(function (ic) {
@@ -2133,7 +1703,7 @@
                         '<svg class="i" viewBox="' +
                         ic.vb +
                         '" aria-hidden="true" focusable="false">' +
-                        ic.live +
+                        ic.svg +
                         '</svg>'
                     );
                 }
@@ -2185,38 +1755,16 @@
                     });
                 }
 
-                // The file a person downloads or copies. With the controls at their
-                // defaults this draws exactly what the official file draws.
+                // The file a person downloads or copies. It draws exactly what the
+                // official file draws.
                 function svgFor(ic) {
-                    var k = state.stroke / OFFICIAL.stroke;
-                    var hex = state.colour.hex;
-                    var body = ic.svg
-                        .replace(/ stroke-width="([\d.]+)"/g, function (m, w) {
-                            return ' stroke-width="' + num(w * k) + '"';
-                        })
-                        .replace(/currentColor/g, hex)
-                        .replace(/></g, '>\n  <');
-                    // vector-effect is not inherited, so each shape carries it.
-                    if (state.nss)
-                        body = body.replace(
-                            /<(path|line|rect|circle|ellipse|polygon|polyline) /g,
-                            '<$1 vector-effect="non-scaling-stroke" '
-                        );
-                    var dims =
-                        state.size === OFFICIAL.size
-                            ? ''
-                            : ' width="' + state.size + '" height="' + state.size + '"';
                     return (
-                        '<svg xmlns="http://www.w3.org/2000/svg"' +
-                        dims +
-                        ' viewBox="' +
+                        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' +
                         ic.vb +
                         '" fill="none" stroke="' +
-                        hex +
-                        '" stroke-width="' +
-                        num(OFFICIAL.stroke * k) +
-                        '" stroke-linecap="round" stroke-linejoin="round">\n  ' +
-                        body +
+                        BRAND +
+                        '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">\n  ' +
+                        ic.svg.replace(/currentColor/g, BRAND).replace(/></g, '>\n  <') +
                         '\n</svg>\n'
                     );
                 }
@@ -2325,32 +1873,6 @@
                         })
                         .join('');
                 var catBtns = [].slice.call(catList.querySelectorAll('.cat'));
-
-                // Colour swatches.
-                $('swatches').innerHTML = COLOURS.map(function (c, n) {
-                    var firstDark = c.dark && !COLOURS[n - 1].dark;
-                    return (
-                        (firstDark ? '<span class="sep" aria-hidden="true"></span>' : '') +
-                        '<label class="sw" title="' +
-                        c.name +
-                        ' ' +
-                        c.hex +
-                        '"><input type="radio" name="colour" value="' +
-                        c.id +
-                        '"' +
-                        (c.id === OFFICIAL.colour ? ' checked' : '') +
-                        '><span class="dot" style="--c:' +
-                        c.hex +
-                        '"></span>' +
-                        '<span class="vh">' +
-                        c.name +
-                        ', ' +
-                        c.hex +
-                        (c.id === OFFICIAL.colour ? ', official colour' : '') +
-                        (c.dark ? ', for dark backgrounds' : '') +
-                        '</span></label>'
-                    );
-                }).join('');
 
                 $('foot-note').textContent =
                     nf.format(icons.length) +
@@ -2642,46 +2164,6 @@
                     backToColl = false, // the open icon was reached from the collection list
                     saidTimer = 0;
 
-                function isOfficial() {
-                    return (
-                        state.colour.id === OFFICIAL.colour &&
-                        state.stroke === OFFICIAL.stroke &&
-                        state.size === OFFICIAL.size &&
-                        !state.nss
-                    );
-                }
-                function styleSummary() {
-                    styleNote($('style-note'), false);
-                    styleNote($('coll-style-note'), true);
-                }
-                function styleNote(note, many) {
-                    var changed = !isOfficial();
-                    note.classList.toggle('changed', changed);
-                    if (!changed) {
-                        note.textContent =
-                            'Official style: CT Dark Blue, 2 px stroke. ' +
-                            (many ? 'The files scale to any size.' : 'The file scales to any size.');
-                        return;
-                    }
-                    var bits = [
-                        state.colour.name + ' ' + state.colour.hex,
-                        num(state.stroke) +
-                            (state.nss
-                                ? ' px non-scaling stroke (lines stay that thick at any size)'
-                                : ' px stroke'),
-                        state.size === OFFICIAL.size
-                            ? 'scales to any size'
-                            : state.size + ' × ' + state.size + ' px'
-                    ];
-                    note.innerHTML =
-                        'Customised: ' +
-                        esc(bits.join(', ')) +
-                        (many
-                            ? '. Every file in the zip uses these settings. '
-                            : '. The download and the copied code use these settings. ') +
-                        '<button type="button" class="linkbtn note-reset">Reset to official style</button>';
-                }
-
                 // One side panel at a time: an icon's details ('icon'), the collection
                 // ('coll'), or none (null). Opening or closing one re-flows the grid. Keep
                 // the icon the person clicked (or, failing that, the first icon on screen)
@@ -2712,7 +2194,6 @@
                     $('coll-btn').setAttribute('aria-expanded', String(which === 'coll'));
                     page.classList.toggle('panel-open', which !== null);
                     if (!reflow) return;
-                    fitCustom();
                     measure();
                     var shift = visible ? anchor.getBoundingClientRect().top - before : 0;
                     if (pinned) shift -= bar.offsetHeight - barH; // if the toolbar had to wrap, don't let it cover anything
@@ -2749,7 +2230,6 @@
                         : '<p class="no-tags">No keywords yet. This icon is found by the words in its name.</p>';
                     $('said').textContent = '';
                     syncPanelAdd();
-                    styleSummary();
                     showPanel('icon', ic.el);
                     if (opts.fromUrl) {
                         // Opened from a shared link: make sure the icon is on screen behind the panel.
@@ -2846,8 +2326,8 @@
                         say('Downloaded ' + ic.file + '.svg');
                     });
                 }
-                // A category without an official zip to link to: make one, in the
-                // current style, the way the collection does.
+                // A category without an official zip to link to: make one, the way the
+                // collection does.
                 function downloadCat(ci, btn) {
                     var list = groups[ci].icons,
                         names = zipNames(list);
@@ -3305,10 +2785,7 @@
                         ic = row && icons[+row.dataset.i],
                         list,
                         next;
-                    if (e.target.classList.contains('note-reset')) {
-                        resetStyle();
-                        $('coll-h').focus();
-                    } else if (e.target.id === 'coll-undo') {
+                    if (e.target.id === 'coll-undo') {
                         say(undoClear());
                         $('coll-h').focus();
                     } else if (e.target.id === 'coll-merge' || e.target.id === 'coll-drop') {
@@ -3333,77 +2810,6 @@
                         openPanel(ic, { fromColl: true });
                     }
                 });
-
-                // ---------- Customiser ----------
-                function applyStyle() {
-                    root.style.setProperty('--ic', state.colour.hex);
-                    root.style.setProperty('--k', String(state.stroke / OFFICIAL.stroke));
-                    root.style.setProperty('--sz', state.size + 'px');
-                    root.style.setProperty('--tile', state.colour.dark ? '#00214D' : 'transparent');
-                    page.classList.toggle('on-dark', state.colour.dark);
-                    page.classList.toggle('nss', state.nss);
-                    $('nss').checked = state.nss;
-                    var label =
-                        state.colour.name +
-                        (state.colour.id === OFFICIAL.colour
-                            ? ' (official)'
-                            : state.colour.dark
-                              ? ', for dark backgrounds'
-                              : '');
-                    var relabel = $('colour-name').textContent !== label;
-                    $('colour-name').textContent = label;
-                    $('stroke-out').textContent = num(state.stroke) + ' px';
-                    $('size-out').textContent = state.size + ' px';
-                    $('stroke').value = state.stroke;
-                    $('size').value = state.size;
-                    var radio = doc.querySelector(
-                        'input[name="colour"][value="' + state.colour.id + '"]'
-                    );
-                    if (radio) radio.checked = true;
-                    $('reset').disabled = isOfficial();
-                    styleSummary();
-                    if (relabel) fitCustom();
-                }
-                // Keep the customiser on one row, so the sticky toolbar keeps its height:
-                // shorten the Reset label, drop the colour name, tighten the spacing, then
-                // shrink the swatches and sliders. With the panel open, Reset can go too
-                // (the panel has its own). If it still doesn't fit, it wraps.
-                var FITS = ['fit1', 'fit2', 'fit3', 'fit4', 'fit5'];
-                function fitCustom() {
-                    var c = $('custom'),
-                        n;
-                    FITS.forEach(function (f) {
-                        c.classList.remove(f);
-                    });
-                    if (window.matchMedia('(max-width: 760px)').matches) return;
-                    for (n = 0; n < FITS.length && c.offsetHeight > 56; n++) {
-                        if (FITS[n] === 'fit5' && state.view === null) break;
-                        c.classList.add(FITS[n]);
-                    }
-                }
-                function resetStyle() {
-                    var resized = state.size !== OFFICIAL.size;
-                    state.colour = COLOURS[0];
-                    state.stroke = OFFICIAL.stroke;
-                    state.size = OFFICIAL.size;
-                    state.nss = false;
-                    applyStyle();
-                    if (resized) remeasure();
-                }
-                // Browsers remember the last drawn height of each skipped (off-screen) cell.
-                // After a size change those are stale, so lay every cell out once more.
-                var remeasureTimer = 0;
-                function remeasure() {
-                    clearTimeout(remeasureTimer);
-                    remeasureTimer = setTimeout(function () {
-                        page.classList.add('measure-all');
-                        requestAnimationFrame(function () {
-                            requestAnimationFrame(function () {
-                                page.classList.remove('measure-all');
-                            });
-                        });
-                    }, 180);
-                }
 
                 // ---------- Events ----------
                 var search = $('search');
@@ -3563,44 +2969,11 @@
                     ic.el.scrollIntoView({ block: 'center' });
                 });
                 panel.addEventListener('click', function (e) {
-                    if (e.target.classList.contains('note-reset')) {
-                        resetStyle();
-                        $('panel-name').focus();
-                        return;
-                    }
                     var tag = e.target.closest('.tag');
                     if (tag) {
                         state.cat = null;
                         setQuery(tag.textContent, false);
                     }
-                });
-
-                $('swatches').addEventListener('change', function (e) {
-                    var c = COLOURS.filter(function (x) {
-                        return x.id === e.target.value;
-                    })[0];
-                    if (c) {
-                        state.colour = c;
-                        applyStyle();
-                    }
-                });
-                $('stroke').addEventListener('input', function () {
-                    state.stroke = +this.value;
-                    applyStyle();
-                });
-                $('size').addEventListener('input', function () {
-                    state.size = +this.value;
-                    applyStyle();
-                    remeasure();
-                });
-                $('nss').addEventListener('change', function () {
-                    state.nss = this.checked;
-                    applyStyle();
-                });
-                $('reset').addEventListener('click', resetStyle);
-                $('custom-toggle').addEventListener('click', function () {
-                    var open = $('custom').classList.toggle('show');
-                    this.setAttribute('aria-expanded', String(open));
                 });
 
                 document.addEventListener('keydown', function (e) {
@@ -3641,22 +3014,13 @@
                     );
                 }
                 window.addEventListener('scroll', measure, { passive: true });
-                window.addEventListener('resize', function () {
-                    fitCustom();
-                    measure();
-                });
+                window.addEventListener('resize', measure);
 
-                applyStyle();
-                fitCustom();
                 readUrl(true);
                 measure();
-                // The embedded font is decoded a moment after the first layout and is a
-                // little wider than the fallback, so fit the toolbar again once it is in.
-                if (document.fonts && document.fonts.ready)
-                    document.fonts.ready.then(function () {
-                        fitCustom();
-                        measure();
-                    });
+                // The font arrives a moment after the first layout and can change the
+                // toolbar's height, so measure again once it is in.
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 
                 // For checking the build from the console or a test script.
                 window.CTIcons = {

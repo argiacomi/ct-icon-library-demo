@@ -133,13 +133,13 @@ style block, classes and ids. Every icon ends up in the same simple form:
 
 A shape only carries an attribute of its own where it differs from that (a
 filled shape, a square line end, an unusual stroke width). This is what lets
-the colour, stroke and size controls restyle every icon at once.
+one rule draw every icon in the same colour and weight.
 
 Only a fixed list of drawing elements and attributes is kept, so scripts, event
 handlers, `foreignObject`, links and external references cannot get into the
 page. Anything dropped is listed in `build-report.txt`.
 
-With the controls at their defaults, a downloaded file draws exactly what the
+A downloaded file draws exactly what the
 official file draws.
 
 ## Using the page
@@ -155,19 +155,15 @@ official file draws.
   collection" in its details) gathers icons across as many searches as you
   like. The Collection button beside the search box shows how many you have
   and opens the list, where you can remove one, clear all (with undo), copy a
-  link to the collection, or "Download all" as one zip of SVG files. The zip
-  uses the current colour, stroke and size settings. If two collected icons
+  link to the collection, or "Download all" as one zip of SVG files. If two collected icons
   have the same file name, the zip adds each one's category to its name. The
   collection is remembered in the browser between visits. "Clear", on the end
   of the Collection button, empties it without opening the list; the same
   button then reads "Undo" until you add another icon.
-- **Colour, Stroke and Size** change every preview and whatever is downloaded
-  or copied. Colours are limited to the ct.gov palette. "Reset to official
-  style" returns to CT Dark Blue, 2 px stroke.
-- **Non-scaling stroke** (off by default) keeps lines the same thickness in
-  screen pixels at any size, instead of thickening and thinning as the icon is
-  scaled. The downloaded file carries `vector-effect="non-scaling-stroke"` on
-  each shape.
+- **One style**: every icon is shown, downloaded and copied in the official
+  style, CT Dark Blue with a 2 px stroke. There are no colour, stroke or size
+  controls, on purpose, so icons stay consistent across agency sites. The
+  files have no fixed size and scale to whatever size they are placed at.
 - **Links**: the address bar always reflects the current search, category,
   open icon and collection (for example
   `index.html#q=mail&icon=communication/send-mail` or

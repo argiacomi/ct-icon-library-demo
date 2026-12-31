@@ -24,7 +24,7 @@ That is the whole installation. The page's content stays as it is.
    sits in.
 2. Hides those cards and shows "Loading the icon library…" in their place.
 3. Downloads the zips (2.4 MB in total today), unpacks them in the browser,
-   and cleans each SVG so it can be recoloured and is safe to show.
+   and cleans each SVG so it is safe to show and draws in the official style.
 4. Draws the gallery where the cards were.
 
 If any step fails, it removes itself and shows the cards again, so the page is
@@ -158,15 +158,13 @@ shows the cards, which is the fallback working.
 - **Browsers.** Reading zips needs Chrome or Edge 103, Firefox 113 or
   Safari 16.4, or newer. Older browsers get the cards. Reading individual
   files works in older browsers too.
-- **Size.** The script is 249 KB, about 66 KB once the server compresses it.
-- **Colours.** The colour swatches are a fixed list in the script, copied from
-  the Colors page. If the palette changes, edit `COLOURS` in
+- **Size.** The script is 232 KB, about 63 KB once the server compresses it.
+- **One style.** Every icon is shown and downloaded in the official style,
+  CT Dark Blue with a 2 px stroke. Visitors cannot change colour, stroke or
+  size. If the official colour ever changes, edit `BRAND` and `--ic` in
   `src/template.html` and rebuild.
 - **Links.** A search, an open icon and a collection are kept after the `#` in
   the page's address, so the page's own address and `?language=` are untouched.
-- **Inline styles.** The page has no Content Security Policy today. If one is
-  added that bans inline styles, the gallery's colour swatches and stroke
-  control would need changing first.
 
 ## Changing the gallery
 
