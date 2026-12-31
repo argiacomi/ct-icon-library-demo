@@ -554,10 +554,12 @@
             .grid {
                 display: grid;
                 gap: 4px;
-                /* Wide enough that the add button in the corner never sits on the icon. */
+                /* Wide enough that the add button in the corner never sits on the icon,
+     and that the longest word in any name ("Correspondence", 105px) fits
+     on one line, so no name is broken in the middle of a word. */
                 grid-template-columns: repeat(
                     auto-fill,
-                    minmax(max(112px, calc(var(--sz) + 64px)), 1fr)
+                    minmax(max(120px, calc(var(--sz) + 64px)), 1fr)
                 );
             }
             /* A cell holds two buttons: the icon itself, which opens its details, and a
@@ -696,7 +698,10 @@
                 font-size: 12.5px;
                 line-height: 1.3;
                 color: var(--ct-dark-gray);
-                overflow-wrap: anywhere;
+                /* Lines break between words. A single word wider than the whole cell
+     (none in English; possible once the page is translated) is the only
+     thing that may still be split, instead of running into the next icon. */
+                overflow-wrap: break-word;
             }
 
             .empty {
@@ -1116,11 +1121,17 @@
                 #coll-quick {
                     padding: 0 9px;
                 }
+                /* Narrower columns, so a phone still shows three across; less padding
+       keeps the same room for the longest word. */
                 .grid {
                     grid-template-columns: repeat(
                         auto-fill,
-                        minmax(max(104px, calc(var(--sz) + 64px)), 1fr)
+                        minmax(max(112px, calc(var(--sz) + 64px)), 1fr)
                     );
+                }
+                .cell .open {
+                    padding-left: 2px;
+                    padding-right: 2px;
                 }
                 .panel {
                     top: auto;
