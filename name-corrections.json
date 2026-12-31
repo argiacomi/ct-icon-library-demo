@@ -1,0 +1,35 @@
+{
+  "_about": "Display-name fixes for misspelt icon file names. The gallery shows the corrected name; the download keeps the original file name. 'words' replaces a whole word wherever it appears in a file name (case-sensitive). 'names' replaces an entire file name. Once a source file is renamed on ct.gov, its entry here does nothing and can be deleted.",
+  "words": {
+    "Bycicle": "Bicycle",
+    "Maintenence": "Maintenance",
+    "Measurment": "Measurement",
+    "Cirlce": "Circle",
+    "Syncinng": "Syncing",
+    "Pallette": "Palette",
+    "Ven": "Venn",
+    "Drumbstick": "Drumstick",
+    "Mit": "Mitt",
+    "Dialoge": "Dialogue",
+    "Avaulable": "Available",
+    "Whteboard": "Whiteboard",
+    "Compund": "Compound",
+    "Vile": "Vial",
+    "Satelite": "Satellite",
+    "Snorkling": "Snorkeling",
+    "Rubi": "Ruby",
+    "Inifnity": "Infinity",
+    "Quoptation": "Quotation",
+
+    "book": "Book",
+    "flip": "Flip",
+    "icon": "Icon",
+    "lines": "Lines",
+    "phone": "Phone",
+    "sand": "Sand",
+    "sign": "Sign",
+    "stand": "Stand",
+    "symbol": "Symbol"
+  },
+  "names": {}
+}

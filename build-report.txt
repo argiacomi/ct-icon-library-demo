@@ -1,0 +1,246 @@
+CT.gov icon gallery build report, 2026-12-31 11:37
+
+Icons per category
+------------------
+  67  Architecture, Art and Design  [cached copy (--offline)]
+ 109  Cooking, Food and Beverage  [cached copy (--offline)]
+  96  Correspondence and Digital Communication  [cached copy (--offline)]
+  85  Smart Devices, Technology and Energy  [cached copy (--offline)]
+  47  Health, Pharmaceutical and Medicine  [cached copy (--offline)]
+  77  Household Objects, Hardware and Tools  [cached copy (--offline)]
+  75  Network, Cloud Storage and Data Transfer  [cached copy (--offline)]
+  79  Typography, Editorial and Content  [cached copy (--offline)]
+  42  Education, Chemistry and Science  [cached copy (--offline)]
+  62  E-commerce, Shopping and Business  [cached copy (--offline)]
+  60  Air, Land and Sea Transportation  [cached copy (--offline)]
+  62  Arrows, Chevrons and Buttons  [cached copy (--offline)]
+  69  Users, Profiles, Settings and Identification  [cached copy (--offline)]
+ 160  Application Essentials and Interface  [cached copy (--offline)]
+  78  Social Media, Web and Tech Brands  [cached copy (--offline)]
+  60  Time, Road Signs, Maps and Locations  [cached copy (--offline)]
+1228  TOTAL
+
+Drawing style: 1179 stroke-only, 48 stroke and fill, 1 fill-only.
+Removed while sanitising: 0 script elements, 0 event handlers, 0 external references.
+
+Icons with no tags in tags.json (searchable by name only) (0)
+-------------------------------------------------------------
+None.
+
+Entries in tags.json that match no icon (renamed or removed?) (0)
+-----------------------------------------------------------------
+None.
+
+Display names that differ from the file name (41)
+-------------------------------------------------
+Architecture, Art and Design: 'Paint Pallette' -> 'Paint Palette'
+Architecture, Art and Design: 'Ven Diagram' -> 'Venn Diagram'
+Cooking, Food and Beverage: 'Chicken Drumbstick' -> 'Chicken Drumstick'
+Cooking, Food and Beverage: 'Oven Mit' -> 'Oven Mitt'
+Correspondence and Digital Communication: 'Chat Exchange Dialoge Icon' -> 'Chat Exchange Dialogue Icon'
+Correspondence and Digital Communication: 'Chat Exchange Dialoge Icon 2' -> 'Chat Exchange Dialogue Icon 2'
+Correspondence and Digital Communication: 'Chat Exchange Dialoge Icon 3' -> 'Chat Exchange Dialogue Icon 3'
+Correspondence and Digital Communication: 'Chat Exchange Dialoge Icon 4' -> 'Chat Exchange Dialogue Icon 4'
+Correspondence and Digital Communication: 'Phone book' -> 'Phone Book'
+Household Objects, Hardware and Tools: 'Rubi' -> 'Ruby'
+Household Objects, Hardware and Tools: 'Snorkling Gear' -> 'Snorkeling Gear'
+Network, Cloud Storage and Data Transfer: 'Satelite Signal' -> 'Satellite Signal'
+Typography, Editorial and Content: 'Pilcrow icon' -> 'Pilcrow Icon'
+Typography, Editorial and Content: 'Ribbon with Addition sign' -> 'Ribbon with Addition Sign'
+Typography, Editorial and Content: 'Ribbon with Equal sign' -> 'Ribbon with Equal Sign'
+Education, Chemistry and Science: 'Blank Whteboard' -> 'Blank Whiteboard'
+Education, Chemistry and Science: 'Chemical Compund' -> 'Chemical Compound'
+Education, Chemistry and Science: 'Vile with Chemical Liquid' -> 'Vial with Chemical Liquid'
+E-commerce, Shopping and Business: 'Wallet Not Avaulable' -> 'Wallet Not Available'
+Air, Land and Sea Transportation: 'Bycicle' -> 'Bicycle'
+Air, Land and Sea Transportation: 'Bycicle Riding' -> 'Bicycle Riding'
+Air, Land and Sea Transportation: 'Car Maintenence Service' -> 'Car Maintenance Service'
+Air, Land and Sea Transportation: 'Sea Coordinate Measurment' -> 'Sea Coordinate Measurement'
+Application Essentials and Interface: 'Add or Cross in Cirlce' -> 'Add or Cross in Circle'
+Application Essentials and Interface: 'Checkmark Refresh ' -> 'Checkmark Refresh'
+Application Essentials and Interface: 'Updating or Syncinng' -> 'Updating or Syncing'
+Application Essentials and Interface: 'Updating or Syncinng 2' -> 'Updating or Syncing 2'
+Application Essentials and Interface: 'Updating or Syncinng Alert' -> 'Updating or Syncing Alert'
+Social Media, Web and Tech Brands: '5 Inifnity' -> '5 Infinity'
+Social Media, Web and Tech Brands: 'Quoptation Mark' -> 'Quotation Mark'
+Time, Road Signs, Maps and Locations: 'Clock on a stand' -> 'Clock on a Stand'
+Time, Road Signs, Maps and Locations: 'Crosshairs symbol' -> 'Crosshairs Symbol'
+Time, Road Signs, Maps and Locations: 'Document with Location symbol' -> 'Document with Location Symbol'
+Time, Road Signs, Maps and Locations: 'Hourglass flip' -> 'Hourglass Flip'
+Time, Road Signs, Maps and Locations: 'Hourglass with sand' -> 'Hourglass with Sand'
+Time, Road Signs, Maps and Locations: 'Location Cell phone' -> 'Location Cell Phone'
+Time, Road Signs, Maps and Locations: 'Location symbol 1' -> 'Location Symbol 1'
+Time, Road Signs, Maps and Locations: 'Location symbol 2' -> 'Location Symbol 2'
+Time, Road Signs, Maps and Locations: 'Map with Fold lines' -> 'Map with Fold Lines'
+Time, Road Signs, Maps and Locations: 'Map with Location symbol' -> 'Map with Location Symbol'
+Time, Road Signs, Maps and Locations: 'Map with Search symbol' -> 'Map with Search Symbol'
+
+Icons that are not plain 2px strokes (56)
+-----------------------------------------
+Architecture, Art and Design / End Points and Anchor Points.svg: has filled shapes
+Architecture, Art and Design / End Points, Path and Anchor Points.svg: has filled shapes
+Architecture, Art and Design / Layers Subtract.svg: stroke width 1.8953
+Architecture, Art and Design / Pathfinder Minus Back.svg: stroke width 2.2308
+Architecture, Art and Design / Pathfinder Trim.svg: stroke width 2.2308
+Cooking, Food and Beverage / Butcher's Knife.svg: stroke width 1.401
+Cooking, Food and Beverage / Champagne Bottle.svg: stroke width 1.85
+Cooking, Food and Beverage / Chopsticks and Sushi 2.svg: has filled shapes; stroke width 1
+Cooking, Food and Beverage / Hamburger.svg: has filled shapes; stroke width 1
+Cooking, Food and Beverage / Lemon.svg: has filled shapes; stroke width 0.9966
+Cooking, Food and Beverage / Mango.svg: has filled shapes; stroke width 1
+Cooking, Food and Beverage / Strawberry.svg: has filled shapes; stroke width 1
+Cooking, Food and Beverage / Toast.svg: has filled shapes; stroke width 1
+Cooking, Food and Beverage / Toast Multiple Slices.svg: has filled shapes; stroke width 1
+Cooking, Food and Beverage / Watermelon.svg: has filled shapes; stroke width 1
+Correspondence and Digital Communication / Chat Smile Icon.svg: has filled shapes; stroke width 1
+Correspondence and Digital Communication / Chat Smile Icon 2.svg: has filled shapes; stroke width 1
+Correspondence and Digital Communication / Chat Smile Icon 3.svg: has filled shapes; stroke width 1
+Correspondence and Digital Communication / Chat Standby Icon 3.svg: has filled shapes; stroke width 1
+Smart Devices, Technology and Energy / Battery Low Alert.svg: has filled shapes
+Smart Devices, Technology and Energy / Desktop Computer.svg: has filled shapes
+Smart Devices, Technology and Energy / Desktop Computer Vintage.svg: has filled shapes
+Smart Devices, Technology and Energy / Keyboard.svg: has filled shapes; stroke width 1
+Smart Devices, Technology and Energy / Keyboard Wireless.svg: has filled shapes; stroke width 1
+Smart Devices, Technology and Energy / Laptop and Smart Phone.svg: has filled shapes
+Smart Devices, Technology and Energy / Laptop with Keyboard.svg: has filled shapes
+Smart Devices, Technology and Energy / Mouse Wheel.svg: stroke width 3.9636
+Smart Devices, Technology and Energy / Nintendo Switch.svg: has filled shapes; stroke width 1
+Smart Devices, Technology and Energy / Router.svg: has filled shapes; stroke width 1
+Smart Devices, Technology and Energy / Smart Phone 5G.svg: has filled shapes; stroke width 1
+Smart Devices, Technology and Energy / Tablet, Smart Phone and Screen.svg: has filled shapes; stroke width 1
+Smart Devices, Technology and Energy / USB Remote Drive.svg: has filled shapes; stroke width 1
+Health, Pharmaceutical and Medicine / Capsule Open.svg: has filled shapes; stroke width 1
+Household Objects, Hardware and Tools / Rubber Duck.svg: has filled shapes; stroke width 1
+Network, Cloud Storage and Data Transfer / Electrical Connector Computer 2.svg: has filled shapes; stroke width 0.9915
+Network, Cloud Storage and Data Transfer / Global Time Zones.svg: stroke width 1.9496
+Network, Cloud Storage and Data Transfer / Phone Syncing.svg: has filled shapes; stroke width 1
+Network, Cloud Storage and Data Transfer / Screen Alert.svg: has filled shapes
+Typography, Editorial and Content / Scroll Paper Document Icon.svg: has filled shapes
+Education, Chemistry and Science / Atom 1.svg: has filled shapes
+E-commerce, Shopping and Business / Bar Code.svg: has filled shapes
+E-commerce, Shopping and Business / Bar Code 2.svg: has filled shapes
+E-commerce, Shopping and Business / Business Shop.svg: has filled shapes; stroke width 0.75
+Air, Land and Sea Transportation / Checkered Flag.svg: has filled shapes; stroke width 0.9997
+Air, Land and Sea Transportation / Taxi Sign.svg: has filled shapes; stroke width 1
+Application Essentials and Interface / Arrow Label New.svg: has filled shapes
+Application Essentials and Interface / Phone Perimeter.svg: has filled shapes
+Application Essentials and Interface / Three Dot Menu Vertical Square Filled.svg: filled shapes only, no strokes
+Social Media, Web and Tech Brands / Adobe Illustrator.svg: has filled shapes
+Social Media, Web and Tech Brands / Android.svg: has filled shapes
+Social Media, Web and Tech Brands / Messenger.svg: has filled shapes
+Social Media, Web and Tech Brands / Reddit.svg: has filled shapes
+Social Media, Web and Tech Brands / Safari.svg: has filled shapes
+Social Media, Web and Tech Brands / Walmart.svg: has filled shapes
+Social Media, Web and Tech Brands / Yahoo!.svg: has filled shapes
+Time, Road Signs, Maps and Locations / Hourglass with sand.svg: has filled shapes; stroke width 1
+
+Icons whose stroke width is nearly but not exactly 2 (kept as is) (92)
+----------------------------------------------------------------------
+Architecture, Art and Design / Crop Icon.svg: 2.0045
+Architecture, Art and Design / End Points, Path and Anchor Points.svg: 1.9992
+Architecture, Art and Design / Eraser.svg: 1.9998
+Architecture, Art and Design / Eye Drop.svg: 1.9999
+Architecture, Art and Design / Eye Drop with Liquid.svg: 1.9999
+Architecture, Art and Design / Fountain Pen Tip.svg: 2.0026
+Architecture, Art and Design / Fountain Pen and Pencil.svg: 1.9966
+Architecture, Art and Design / Graph.svg: 2.0006
+Architecture, Art and Design / Ruler and Pencil.svg: 1.9966
+Architecture, Art and Design / Spiral.svg: 1.9994
+Architecture, Art and Design / Straight Ruler.svg: 2.0001
+Architecture, Art and Design / Vector Circle.svg: 2.0028
+Architecture, Art and Design / Watering Pitcher.svg: 2.0004
+Architecture, Art and Design / X Y Z Axis Chart Inversed.svg: 2.0001
+Cooking, Food and Beverage / Butcher's Knife.svg: 2.0108
+Cooking, Food and Beverage / Carrot.svg: 1.9981
+Cooking, Food and Beverage / Coffee Bean.svg: 2.0001
+Cooking, Food and Beverage / Fork.svg: 2.0007
+Cooking, Food and Beverage / Fork and Knife.svg: 1.9995
+Cooking, Food and Beverage / Ice Cream Cone.svg: 1.9998
+Cooking, Food and Beverage / Knife.svg: 1.9997
+Cooking, Food and Beverage / Lemon.svg: 1.9931
+Cooking, Food and Beverage / Meal.svg: 2.0011
+Cooking, Food and Beverage / Mug of Beer.svg: 1.9994
+Cooking, Food and Beverage / Mushroom.svg: 1.9978
+Cooking, Food and Beverage / Oven Mit.svg: 2.0083
+Cooking, Food and Beverage / Scale.svg: 2.016
+Cooking, Food and Beverage / Spoon.svg: 1.9997
+Cooking, Food and Beverage / Strawberry.svg: 1.9999
+Correspondence and Digital Communication / Megaphone.svg: 2.0009
+Smart Devices, Technology and Energy / DVD Player Power On.svg: 1.9991
+Smart Devices, Technology and Energy / Keyboard Wireless.svg: 2.0001
+Smart Devices, Technology and Energy / Laptop.svg: 2.0012
+Smart Devices, Technology and Energy / Mouse Scroll Down.svg: 1.9818
+Smart Devices, Technology and Energy / Mouse Two-button.svg: 1.9818
+Smart Devices, Technology and Energy / Mouse Wheel.svg: 1.9818
+Smart Devices, Technology and Energy / Phone Contact List.svg: 2.0008
+Smart Devices, Technology and Energy / Remote Control.svg: 2.0001
+Smart Devices, Technology and Energy / Router.svg: 1.9999
+Smart Devices, Technology and Energy / Shredder.svg: 2.0002
+Smart Devices, Technology and Energy / Smart Phone.svg: 2.0032
+Smart Devices, Technology and Energy / Smart Phone Horizontal.svg: 1.9967
+Smart Devices, Technology and Energy / Smart Phone Refresh.svg: 2.0005
+Smart Devices, Technology and Energy / Smart Phone Revert.svg: 1.998
+Smart Devices, Technology and Energy / Smart Phone and Desktop Computer Screen.svg: 1.9999
+Smart Devices, Technology and Energy / Tablet.svg: 1.9983
+Smart Devices, Technology and Energy / Tablet Horizontal.svg: 1.9976
+Smart Devices, Technology and Energy / Tablet and Desktop Computer Screen.svg: 1.9999
+Smart Devices, Technology and Energy / Tablet, Smart Phone and Screen.svg: 1.9999
+Smart Devices, Technology and Energy / USB-Firmware Cable.svg: 2.0029
+Smart Devices, Technology and Energy / Using Tablet Digital Pen.svg: 2.0016
+Smart Devices, Technology and Energy / Using Tablet Hand.svg: 2.001
+Smart Devices, Technology and Energy / Webcam.svg: 1.9995
+Health, Pharmaceutical and Medicine / Band-Aids Cross Over.svg: 2.0002
+Health, Pharmaceutical and Medicine / ECG Monitor Wristband.svg: 2.0013
+Health, Pharmaceutical and Medicine / IV Bag with Drop.svg: 1.996
+Health, Pharmaceutical and Medicine / Medical Chart.svg: 1.983
+Health, Pharmaceutical and Medicine / Scale.svg: 1.9997
+Health, Pharmaceutical and Medicine / Scalpel.svg: 2.0141
+Health, Pharmaceutical and Medicine / Sperm.svg: 1.9999
+Health, Pharmaceutical and Medicine / Tooth.svg: 1.9999
+Health, Pharmaceutical and Medicine / Wheelchair Icon.svg: 1.999
+Household Objects, Hardware and Tools / Pork Pie Hat.svg: 1.999
+Network, Cloud Storage and Data Transfer / Add to Cloud.svg: 2.0008
+Network, Cloud Storage and Data Transfer / Cloud.svg: 1.9957
+Network, Cloud Storage and Data Transfer / Cloud Confirmation Alert.svg: 2.0008
+Network, Cloud Storage and Data Transfer / Cloud Preferences.svg: 2.0047
+Network, Cloud Storage and Data Transfer / Cloud Refresh.svg: 1.9999
+Network, Cloud Storage and Data Transfer / Cloud Search.svg: 2.0008
+Network, Cloud Storage and Data Transfer / Cloud Syncing or Updating.svg: 2.0008
+Network, Cloud Storage and Data Transfer / Cloud Transfer.svg: 2.0008
+Network, Cloud Storage and Data Transfer / Download from Cloud.svg: 1.9954
+Network, Cloud Storage and Data Transfer / No Cloud Service.svg: 2.0043
+Network, Cloud Storage and Data Transfer / No Connection Signal 2.svg: 1.9863
+Network, Cloud Storage and Data Transfer / Remove from Cloud.svg: 2.0008
+Network, Cloud Storage and Data Transfer / Upload to Cloud.svg: 1.9994
+Network, Cloud Storage and Data Transfer / WiFi Open Space Signal.svg: 1.9992
+Typography, Editorial and Content / Document and Pen.svg: 1.9982
+Typography, Editorial and Content / Paper Folded Certified.svg: 2.0094
+Typography, Editorial and Content / Pen Fountain.svg: 1.9966
+Typography, Editorial and Content / Pilcrow icon.svg: 1.9998
+Typography, Editorial and Content / Profile Layout.svg: 1.9916
+Education, Chemistry and Science / Light Bulb.svg: 2.0187
+Air, Land and Sea Transportation / Boat.svg: 1.9982
+Air, Land and Sea Transportation / Checkered Flag.svg: 1.9993
+Air, Land and Sea Transportation / Right Turn Sign.svg: 2.0013
+Air, Land and Sea Transportation / Sea Ship.svg: 2.002
+Air, Land and Sea Transportation / Traffic Cone.svg: 1.9976
+Application Essentials and Interface / Arrow Mouse Click.svg: 2.0001
+Application Essentials and Interface / Zoom or Magnifying Glass 2.svg: 2.0033
+Social Media, Web and Tech Brands / Cube.svg: 2.0212
+Social Media, Web and Tech Brands / Kickstarter.svg: 1.9975
+
+Icons using a colour other than #00214D (drawn in the icon colour) (1)
+----------------------------------------------------------------------
+Education, Chemistry and Science / Molecule.svg: #053756
+
+Icons with a viewBox other than 0 0 60 60 (0)
+---------------------------------------------
+None.
+
+Files left out (0)
+------------------
+None.
+
+Warnings (0)
+------------
+None.
